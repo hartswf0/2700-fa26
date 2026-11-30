@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Evil Battleship — Group 15 (M2)</title>
 <link rel="icon" href="data:," />
 <style>
@@ -662,7 +662,7 @@
     return Boolean(r && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h);
   }
 
-  canvas.addEventListener('mousemove', (ev) => {
+  canvas.addEventListener('pointermove', (ev) => {
     const p = canvasCoords(ev);
     hoverPill = null;
     if (hitRect(p, activePills.fire)) hoverPill = 'fire';
@@ -1770,5 +1770,6 @@
   requestAnimationFrame(tick);
 })();
 </script>
+<script src="../../../../v2g-mobile.js" data-profile="touch-only"></script>
 </body>
 </html>

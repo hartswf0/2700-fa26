@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:," />
 <title>Space Farmer — Five Days on the Farm (M2)</title>
 <style>
@@ -1179,7 +1179,7 @@
     for (const { c, i } of ordered) {
       if (c.mood === 'hostile') continue;
       if (!includeWorking && c.state === 'working') continue;
-      if (Math.abs(x - c.x) < 44 && y <= c.y + 14 && y >= c.y - 140) {
+      if (Math.abs(x - c.x) < 58 && y <= c.y + 22 && y >= c.y - 148) {
         return i;
       }
     }
@@ -1218,6 +1218,9 @@
 
   canvas.addEventListener('pointerdown', (e) => {
     ensureAudio();
+    if (canvas.setPointerCapture && e.pointerType === 'touch') {
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    }
     const p = clientToCanvas(e.clientX, e.clientY);
     game.cursor.x = p.x;
     game.cursor.y = p.y;
@@ -2342,5 +2345,6 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../../../../v2g-mobile.js" data-profile="touch-only"></script>
 </body>
 </html>

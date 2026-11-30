@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Channel 0 — Group 16 (M2)</title>
 <link rel="icon" href="data:," />
 <style>
@@ -965,13 +965,13 @@
     return 'none';
   }
 
-  canvas.addEventListener('mousemove', (ev) => {
+  canvas.addEventListener('pointermove', (ev) => {
     const [px, py] = getCanvasCoords(ev);
     game.hoverZone = classifySpatialZone(px, py);
     canvas.style.cursor = game.hoverZone === 'none' ? 'default' : 'pointer';
   });
 
-  canvas.addEventListener('mouseleave', () => {
+  canvas.addEventListener('pointerleave', () => {
     game.hoverZone = 'none';
     canvas.style.cursor = 'default';
   });
@@ -1755,5 +1755,6 @@
   requestAnimationFrame(tick);
 })();
 </script>
+<script src="../../../../v2g-mobile.js" data-profile="tv"></script>
 </body>
 </html>

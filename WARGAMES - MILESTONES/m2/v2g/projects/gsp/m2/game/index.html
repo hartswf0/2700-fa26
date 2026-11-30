@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>SPARROW — Project Sparrow (M2)</title>
 <style>
@@ -996,7 +996,7 @@
     };
   }
 
-  canvas.addEventListener('mousemove', (e) => {
+  canvas.addEventListener('pointermove', (e) => {
     const p = canvasCoords(e);
     game.cursor.tx = p.x;
     game.cursor.ty = p.y;
@@ -1023,7 +1023,7 @@
     }
   });
 
-  canvas.addEventListener('mousedown', (e) => {
+  canvas.addEventListener('pointerdown', (e) => {
     ensureAudio();
     const p = canvasCoords(e);
     game.cursor.tx = p.x;
@@ -2266,5 +2266,6 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../../../../v2g-mobile.js" data-profile="touch-only"></script>
 </body>
 </html>

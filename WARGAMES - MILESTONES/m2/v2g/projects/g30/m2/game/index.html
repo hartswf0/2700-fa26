@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Household Companion · Group 30 (M2)</title>
 <link rel="icon" href="data:,">
 <style>
@@ -433,7 +433,7 @@
     return '';
   }
 
-  cv.addEventListener('mousemove', e => {
+  cv.addEventListener('pointermove', e => {
     const p = canvasPos(e);
     S.hoverTarget = computeHover(p.x, p.y);
     cv.style.cursor = S.hoverTarget ? 'pointer' : 'default';
@@ -1391,5 +1391,6 @@
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="../../../../v2g-mobile.js" data-profile="touch-only"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>SUSHI CUTTING — 12/31/1999</title>
 <style>
@@ -723,18 +723,22 @@
   });
 
   let mouseIdleTimer = 99;
-  canvas.addEventListener('mousemove', (e) => {
-    if (game.mode !== 'cut' || game.paused) return;
+  let touchAimActive = false;
+  function updateKnifeAimFromClientX(clientX) {
     const rect = canvas.getBoundingClientRect();
-    const mx = ((e.clientX - rect.left) / rect.width) * W;
+    const mx = ((clientX - rect.left) / rect.width) * W;
     const rawOffset = mx - game.knife.baseX;
     game.knife.aimOffset = Math.max(-85, Math.min(85, rawOffset * 0.65));
     mouseIdleTimer = 0;
+  }
+  canvas.addEventListener('pointermove', (e) => {
+    if (game.mode !== 'cut' || game.paused) return;
+    updateKnifeAimFromClientX(e.clientX);
   });
 
-  canvas.addEventListener('mousedown', (e) => {
+  canvas.addEventListener('pointerdown', (e) => {
     ensureAudio();
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (game.mode === 'title') {
       initShift(false);
       playSfx('printer');
@@ -749,7 +753,25 @@
       game.paused = false;
       return;
     }
+    if (e.pointerType === 'touch') {
+      touchAimActive = true;
+      updateKnifeAimFromClientX(e.clientX);
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      return;
+    }
     performCut();
+  });
+
+  canvas.addEventListener('pointerup', (e) => {
+    if (e.pointerType === 'touch' && touchAimActive) {
+      touchAimActive = false;
+      if (game.mode === 'cut' && !game.paused) {
+        updateKnifeAimFromClientX(e.clientX);
+        performCut();
+      }
+    }
   });
 
   // =========================================================================
@@ -1787,5 +1809,6 @@
   requestAnimationFrame(tick);
 })();
 </script>
+<script src="../../../../v2g-mobile.js" data-profile="sushi"></script>
 </body>
 </html>
