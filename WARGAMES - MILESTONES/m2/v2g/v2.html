@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarGames M2 · v2 builds</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a release sheet for a class - plain, exact, what changed and where to play it.
+   IDEA: the arcade's shelf of cabinets, each with a "v2" sticker and its patch note.
+   PICTURE: a live screenshot of every patched build, in a grid.
+   COLOUR and TYPE: white paper, black ink, one red for fixes; Courier Prime (course form) + Libre Franklin.
+   LAYOUT: title and counts, filter row, then 18 cards; each card links to v2 and the original. */
+:root{color-scheme:light dark;--bg:light-dark(#efede8,#131313);--paper:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#ececec);--soft:light-dark(#5a5a5a,#a8a8a8);--rule:light-dark(#b3b3b3,#454545);--red:light-dark(#c4161c,#ff5a5f);--tint:light-dark(#f4f3ef,#262626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+h1{font:800 clamp(30px,5vw,48px)/1.05 "Libre Franklin",sans-serif;margin:0 0 12px;text-wrap:balance}
+.lede{max-width:70ch;margin:0 0 18px}
+.lede a{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 20px;font:700 15px "Courier Prime",monospace}
+.stats b{font-size:26px;color:var(--red);display:block;font-family:"Libre Franklin",sans-serif}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.filters button{font:600 14px "Libre Franklin",sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.filters button:focus-visible,.card a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--rule);display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-bottom:1px solid var(--rule);background:#000}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h2{font:700 21px/1.15 "Courier Prime",monospace;margin:0}
+.grp{font-size:13px;color:var(--soft);white-space:nowrap}
+.kind{font:700 12px "Courier Prime",monospace;align-self:flex-start;padding:2px 8px;border:1.5px solid currentColor}
+.kind.bug{color:var(--red)}
+.kind.legible{color:var(--soft)}
+.card p{margin:0;font-size:15px}
+.card ul{margin:0;padding-left:1.1em;font-size:14px;color:var(--soft)}
+.links{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.links a{font:600 14px "Libre Franklin",sans-serif;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.links a.v2{background:var(--ink);color:var(--paper)}
+.notes{margin-top:30px;background:var(--paper);border:1px solid var(--rule);padding:clamp(16px,3vw,28px)}
+.notes h2{font:800 22px/1.15 "Libre Franklin",sans-serif;margin:0 0 8px}
+.notes li{margin-bottom:6px}
+code{font-family:"Courier Prime",monospace;font-size:.95em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>All 18 M2 builds have a v2 with their playtest fixes</h1>
+<p class="lede">Each card opens the patched build at <code>projects/&lt;id&gt;/m2/game-v2/</code> next to the untouched original at <code>game/</code>. Every v2 now shows its controls during play. Six builds had a real bug fixed; the rest got the information a first-time player was missing. Per-game detail: <a href="PLAYTEST_V2_CHANGES.md">PLAYTEST_V2_CHANGES.md</a>.</p>
+
+<div class="stats"><span><b>18</b>builds patched</span><span><b>6</b>builds with a real bug fixed</span><span><b>13</b>gained on-screen controls</span><span><b>0</b>script errors in replay</span></div>
+
+<div class="filters" role="group" aria-label="Filter builds">
+<button type="button" data-f="all" aria-pressed="true">All 18</button>
+<button type="button" data-f="bug" aria-pressed="false">Bug fixed</button>
+<button type="button" data-f="legible" aria-pressed="false">Made legible</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<section class="notes">
+<h2>What to know before using these</h2>
+<ul>
+<li>The arcade page (<a href="playtest.html">playtest.html</a>) still loads the original builds. The v2 builds are reached from this page or by swapping <code>game/</code> for <code>game-v2/</code> in a build's address.</li>
+<li>Every v2 was replayed headless in Chrome through the changed path, at 1280×720 (Household Companion also at 1024×768), with no page or console errors.</li>
+<li>Four of the original playtest complaints were wrong. Sushi cuts do register with the right timing; Space Farmer's drag works with a real mouse; Evil Battleship's 16 to 25 civilians was the last missile; Turing Test Village already had a verdict step. Those builds got signposting, not logic changes.</li>
+<li>Sushi Cutting, That One Team, Glitchquest and Memory Munitions depend on timing; a person should play them once before they are shown to the class.</li>
+</ul>
+</section>
+</div>
+<script>
+{
+const B=[
+["g1","Space Farmer","Group 1","legible","Tired clones are labelled before you rework them, and the shift has a clock.",["“TIRED - rest” tag replaces a 7 px ring","“shift ends in Ns” under the tasks panel"]],
+["g9","Company Builder","Group 9","legible","Upgrade rows show their clip cost, so clicking has a purpose.",["“10 clips · -1 btn” instead of “-1 btn”","Names stay readable over the robot arms; KEEP ONE HAND enlarged"]],
+["g12","HIVE","Group 12","legible","The goal and the guard's detection are now on screen.",["“ABSORBED 0 of 2 to open the exit”","Live “SEEN %” meter; memory text readable"]],
+["g15","Evil Battleship","Group 15","bug","Firing on a struck cell no longer secretly fires on the AI's pick.",["Grid labelled A–J / 1–10","“RELOADING” during impact; prior-sortie score explained"]],
+["g16","Channel 0","Group 16","legible","The put-down ending (hold ↓) is now discoverable.",["Controls strip names it","[R] DEGAUSS enlarged"]],
+["g18","Capacity Crisis","Group 18","bug","The day waits for your breaker choice instead of auto-selling.",["“pick the breaker: 1 sell · 2 buffer · 3 cap”","“day N of 7”; end line spelled out"]],
+["g24","Memory Munitions","Group 24","legible","Health and the memory tally are visible while you fight.",["CHASSIS bar","“HOLD K to recover” stays on screen"]],
+["g8","That One Team","Group 8","legible","Each arch asks before it takes an ability.",["“[Enter] hand over · [←] walk away”","Order kept so the levels still work"]],
+["g25","Glitchquest","Group 25","bug","The final “WALK OFF” ledge can now be walked, so the ending fires.",["Ledge lowered, gap closed","Stage 3 exit trigger made taller"]],
+["g11","Orpheus","Group 11","legible","The shrinking choices and the look-back are visible.",["“your steering NN%” and which door is open","B named in the controls strip"]],
+["g10","Lab-Rat-ory","Group 10","legible","The key and the door are marked in every room.",["Pulsing KEY ring; DOOR (locked) / DOOR - go","“ROOM n/4 · find the key”"]],
+["g6","Boxing Day Blues","Group 6","legible","The stranger's reply can be read, so your phrase choice lands.",["Reply held ~3 s at 17 px","Walk and 1–3 keys named"]],
+["gwm","Waymo Training","Name pending","bug","Your answers are recorded as typed; Enter no longer logs a default A.",["“logged: stay” after each answer","Diagram matches the scenario text"]],
+["gsp","Sparrow","Project Sparrow","bug","The MODEL RETRAINED card can no longer be clicked away by accident.",["“strikes N/3 · 4th retrains” label"]],
+["gsu","Sushi Cutting","Sushi Cutting","legible","A gold line shows where to cut and the blade says when.",["“CUT!” cue in range","Misses say “too early” or “too late”"]],
+["g3","Turing Test Village","Group 3","legible","You write the notebook, and the verdict step is named.",["Notebook starts empty; met villagers stay listed","Declining shows a reaction"]],
+["g30","Household Companion","Group 30","bug","The scene letterboxes instead of cropping, so every button shows and clicks hit.",["Fixes cut-off dialog, clock and hidden [WAIT]","Keys named, incl. Space for next morning"]],
+["g5","Drift","Group 5","legible","The influence number says where it comes from.",["“you took N of M AI suggestions · each = 25%”","Preview / wear / take / keep keys named"]]
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=B.map(([id,t,g,k,line,items])=>`<article class="card" data-k="${k}" id="${id}">
+<img src="v2-shots/${id}.jpg" alt="${esc(t)} v2 in play" loading="lazy" width="640" height="360">
+<div class="body"><div class="top"><h2>${esc(t)}</h2><span class="grp">${esc(g)}</span></div>
+<span class="kind ${k}">${k==='bug'?'BUG FIXED':'MADE LEGIBLE'}</span>
+<p>${esc(line)}</p><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<div class="links"><a class="v2" href="projects/${id}/m2/game-v2/index.html">Play v2</a><a href="projects/${id}/m2/game/index.html">Original</a></div></div></article>`).join('');
+const btns=[...document.querySelectorAll('.filters button')];
+document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));for(const c of grid.children)c.hidden=!(f==='all'||c.dataset.k===f)});
+}
+</script>
+</body>
+</html>
