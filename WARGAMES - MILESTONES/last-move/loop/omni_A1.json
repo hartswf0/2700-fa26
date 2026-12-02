@@ -1,0 +1,30 @@
+{
+ "name": "A1",
+ "task": "t2v",
+ "model": "gemini-omni-1.2-flash",
+ "seconds": 30.0,
+ "prompt": "Gameplay footage of LAST MOVE, a tic-tac-toe game against a machine, shown full screen on a 1980s CRT monitor: glowing green phosphor lines on a dark screen, faint scanlines, fixed straight-on camera, no people, no hands, no cursor. First a title card reading \"LAST MOVE\", \"A GAME OF X AND O\", \"CLICK A SQUARE\". Then a three-by-three grid. The player places an X in the centre square. The machine answers with one O. Marks appear one at a time, X then O in turn, until all nine squares are full with no line of three. The word \"DRAW\" appears under the grid and the grid stays as it is. Quiet electronic hum and a soft click for each mark.\n",
+ "interaction_id": "v1_Chd0aklRYTQ3T0k5bVNfdU1Qc01xTW9ROBIXdGpJUWE0N09JOW1TX3VNUHNNcU1vUTg",
+ "status": "completed",
+ "usage": {
+  "initial_input_tokens": 162,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 162
+   }
+  ],
+  "output_tokens_by_modality": [
+   {
+    "modality": "video",
+    "tokens": 46336
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_input_tokens": 162,
+  "total_output_tokens": 46336,
+  "total_thought_tokens": 897,
+  "total_tokens": 47395,
+  "total_tool_use_tokens": 0
+ }
+}

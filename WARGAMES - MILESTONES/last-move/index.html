@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST MOVE · the game BUG and NIT build</title>
+<meta name="description" content="LAST MOVE, the tic-tac-toe game against the machine that BUG and NIT build across the seven WarGames milestone films, playable at each recorded version.">
+<style>
+html,body{margin:0;height:100%;background:#0a0d0c;color:#9fe8c8;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 16px;box-sizing:border-box}
+canvas{width:min(100%,calc((100vh - 110px)*16/9));aspect-ratio:16/9;background:#000;display:block;touch-action:manipulation;cursor:pointer}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+nav a{color:#9fe8c8;border:1px solid #2f5a4b;padding:5px 10px;text-decoration:none}
+nav a.on{background:#9fe8c8;color:#0a0d0c}
+nav span{color:#6a9a88}
+</style></head><body>
+<div id="wrap">
+ <canvas id="c" width="1280" height="720" aria-label="LAST MOVE: a three by three grid. You are X, the machine is O."></canvas>
+ <nav id="nav"></nav>
+</div>
+<script>
+// LAST MOVE. Rules taken from the milestone films (../index.html, "What the film shows"):
+//   M2  states TITLE → PLAY → END; PLAYER MOVES FIRST; after END new marks bounce off and the result does not change.
+//   M4  alpha 0.4 as two peers met it: PRESS ANY KEY but keys do nothing; a double-click places two X on one move; no turn cue.
+//   M5  beta 0.5: one bounded change, the title label only (PRESS ANY KEY → CLICK A SQUARE).
+//   0.6 is not in the films: it applies NIT's two remaining ranked changes (double-click, show whose turn). See loop/README.md.
+// ?v=0.4|0.5|0.6 picks the build. ?look=grey draws the grey box: pale geometry, one flat colour per entity, no text.
+const Q=new URLSearchParams(location.search),V=['0.4','0.5','0.6'].includes(Q.get('v'))?Q.get('v'):'0.5',GREY=Q.get('look')==='grey';
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1280,H=720,CELL=150,GX=W/2-CELL*1.5,GY=H/2-CELL*1.5+18;
+const S={v:V,look:GREY?'grey':'crt',state:'TITLE',cells:Array(9).fill(''),turn:'X',result:'',moves:0,bounced:0,keysIgnored:0,doubleX:0,log:[]};
+window.__game={state:S};
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const winner=b=>{for(const[a,d,e]of LINES)if(b[a]&&b[a]===b[d]&&b[a]===b[e])return b[a];return''},full=b=>b.every(x=>x);
+function mm(b,me){const w=winner(b);if(w)return{s:w==='O'?1:-1};if(full(b))return{s:0};let best={s:me==='O'?-2:2,i:-1};
+ for(let i=0;i<9;i++)if(!b[i]){b[i]=me;const r=mm(b,me==='O'?'X':'O');b[i]='';if(me==='O'?r.s>best.s:r.s<best.s)best={s:r.s,i}}return best}
+function checkEnd(){const w=winner(S.cells);if(w){S.state='END';S.result=w+' WINS'}else if(full(S.cells)){S.state='END';S.result='DRAW'}if(S.state==='END')S.log.push('END '+S.result)}
+function machineMove(){if(S.state!=='PLAY')return;const xs=S.cells.filter(x=>x==='X').length,os=S.cells.filter(x=>x==='O').length;if(os>=xs&&V!=='0.4'&&V!=='0.5')return;
+ const m=mm(S.cells.slice(),'O');if(m.i>=0){S.cells[m.i]='O';S.moves++;S.log.push('O '+(m.i+1))}S.turn='X';checkEnd()}
+function place(i){
+ if(S.state==='TITLE'){S.state='PLAY';S.log.push('TITLE>PLAY');return}
+ if(S.state==='END'){S.bounced++;S.flash=performance.now();return}             // M2 invariant: marks bounce off after END
+ if(i<0||S.cells[i])return;
+ if(V==='0.6'&&S.turn!=='X')return;                                            // 0.6: one X per move
+ if(S.turn!=='X')S.doubleX++;                                                  // 0.4 and 0.5: the second click lands before the machine answers
+ S.cells[i]='X';S.moves++;S.log.push('X '+(i+1));S.turn='O';checkEnd();
+ if(S.state==='PLAY')setTimeout(machineMove,520)}
+const cellAt=(x,y)=>{const cx=Math.floor((x-GX)/CELL),cy=Math.floor((y-GY)/CELL);return cx<0||cx>2||cy<0||cy>2?-1:cy*3+cx};
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();place(cellAt((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height))});
+addEventListener('keydown',e=>{if(S.state==='TITLE'){S.keysIgnored++;S.log.push('KEY ignored')}                // what MOSS met at the title
+ if(S.state==='PLAY'&&e.key>='1'&&e.key<='9')place(+e.key-1);if(e.key==='r'||e.key==='R')location.reload()});
+// ---------- drawing ----------
+const P=GREY?{bg:'#d9d9d6',line:'#a9a9a4',x:'#e0442e',o:'#2b62d9',ink:'#a9a9a4'}:{bg:'#07120f',line:'#56d6a8',x:'#8ff5cf',o:'#8ff5cf',ink:'#8ff5cf'};
+function mark(i,m){const x=GX+(i%3)*CELL+CELL/2,y=GY+Math.floor(i/3)*CELL+CELL/2,r=44;g.lineWidth=GREY?18:9;g.lineCap=GREY?'butt':'round';g.strokeStyle=m==='X'?P.x:P.o;g.beginPath();
+ if(m==='X'){g.moveTo(x-r,y-r);g.lineTo(x+r,y+r);g.moveTo(x+r,y-r);g.lineTo(x-r,y+r)}else g.arc(x,y,r,0,7);g.stroke()}
+function text(s,x,y,px,a='center'){if(GREY)return;g.font=`${px}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign=a;g.fillStyle=P.ink;g.fillText(s,x,y)}
+function draw(){g.fillStyle=P.bg;g.fillRect(0,0,W,H);if(!GREY){g.shadowColor='#3fd6a0';g.shadowBlur=14}
+ if(S.state==='TITLE'){text('L A S T   M O V E',W/2,H/2-60,72);text('A  G A M E  O F  X  A N D  O',W/2,H/2+4,24);text(V==='0.4'?'P R E S S   A N Y   K E Y':'C L I C K   A   S Q U A R E',W/2,H/2+92,28);
+  if(GREY){g.fillStyle=P.line;g.fillRect(W/2-300,H/2-110,600,70);g.fillRect(W/2-180,H/2+66,360,34)}}
+ else{g.strokeStyle=P.line;g.lineWidth=GREY?12:6;g.lineCap='butt';g.beginPath();for(const k of[1,2]){g.moveTo(GX+k*CELL,GY);g.lineTo(GX+k*CELL,GY+CELL*3);g.moveTo(GX,GY+k*CELL);g.lineTo(GX+CELL*3,GY+k*CELL)}g.stroke();
+  S.cells.forEach((m,i)=>m&&mark(i,m));
+  if(V==='0.6'&&S.state==='PLAY')text(S.turn==='X'?'YOUR TURN: X':'MACHINE: O',GX,GY-34,26,'left');
+  if(S.state==='END'){const fl=S.flash&&performance.now()-S.flash<260;text(S.result,W/2,GY+CELL*3+62,fl?52:44);
+   if(GREY){g.fillStyle=P.line;g.fillRect(W/2-90,GY+CELL*3+26,180,40)}}}
+ g.shadowBlur=0;
+ if(!GREY){g.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4)g.fillRect(0,y,W,1);text('v'+V,W-24,H-20,16,'right')}
+ requestAnimationFrame(draw)}
+draw();
+document.getElementById('nav').innerHTML='<span>build</span>'+['0.4','0.5','0.6'].map(v=>`<a class="${v===V?'on':''}" href="?v=${v}${GREY?'&look=grey':''}">v${v}</a>`).join('')+`<a href="?v=${V}${GREY?'':'&look=grey'}">${GREY?'screen look':'grey box'}</a><a href="../index.html">the films</a><span>click a square · 1–9 · R restarts</span>`;
+</script></body></html>

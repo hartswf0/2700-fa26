@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST MOVE · the loop, lap by lap</title>
+<meta name="description" content="Text to video to game, game to video: one loop run over time on LAST MOVE, the game BUG and NIT build in the WarGames milestone films.">
+<style>
+:root{--bg:#0e100f;--card:#161a18;--ink:#e8e4d6;--mute:#9a988c;--line:#2c332f;--green:#7fe3bd;--gold:#e9b44c;--red:#e0664e;--blue:#6da2ea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.1;margin:0 0 8px}h2{font-size:clamp(20px,2.6vw,26px);margin:44px 0 6px}
+p{max-width:68ch;margin:8px 0}.mute{color:var(--mute)}a{color:var(--green)}
+.mono{font:12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+img,video{display:block;width:100%;height:auto;background:#000;border:1px solid var(--line)}
+/* the story strip */
+.strip{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px;margin-top:14px}
+.strip figure{margin:0;min-width:150px}.strip figcaption{font-size:13px;line-height:1.35;margin-top:6px}.strip b{display:block;color:var(--gold);font:12px ui-monospace,monospace;letter-spacing:.08em}
+/* a lap */
+.lap{margin-top:22px;border:1px solid var(--line);background:var(--card);padding:14px}
+.lap>header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}
+.lap>header b{font:700 15px ui-monospace,monospace;letter-spacing:.1em;color:var(--gold)}
+.tile{min-width:0}.row{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;gap:6px;align-items:start}
+.arrow{align-self:center;text-align:center;font:22px/1 ui-monospace,monospace;color:var(--mute)}
+.tile .k{font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.tile p{font-size:13.5px;line-height:1.4;margin:6px 0 0}
+.k.text{color:var(--gold)}.k.video{color:var(--red)}.k.code{color:var(--blue)}.k.human{color:var(--green)}
+.next{margin-top:10px;padding:8px 10px;border-left:3px solid var(--green);font-size:14px;background:#111513}
+.next b{color:var(--green);font:12px ui-monospace,monospace;letter-spacing:.08em}
+.wide{margin-top:12px}.wide p{font-size:14px}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px;margin-top:10px;width:100%;max-width:860px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{font:12px ui-monospace,monospace;letter-spacing:.06em;color:var(--mute)}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font:12px ui-monospace,monospace}.key span::before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;background:currentColor}
+@media(max-width:820px){.row{grid-template-columns:1fr 1fr}.arrow{display:none}}
+</style></head><body><main>
+<p class="mono">WarGames milestones · LAST MOVE · <a href="../index.html">play the game</a> · <a href="../../index.html">the seven films</a></p>
+<h1>Text to video to game, game to video: the loop, lap by lap</h1>
+<p>In the milestone films BUG makes and NIT checks, and together they build LAST MOVE, a tic-tac-toe game against the machine. The films already tell the loop as a story: a claim is replaced by a run, a displayed result and a record, and the record decides the next build. This page runs that loop for real on their game, with Gemini Omni 1.2 Flash as the video model.</p>
+<div class="key"><span style="color:var(--gold)">text</span><span style="color:var(--red)">video</span><span style="color:var(--blue)">code</span><span style="color:var(--green)">a person or a critic</span></div>
+
+<h2>1. The films are the loop told over seven weeks</h2>
+<div class="strip">
+ <figure><img src="img/M1_machines.jpg" alt="NIT and BUG compare a dial, a button and a grid"><figcaption><b>M1 · THREE MACHINES</b>Big words are replaced by actions. They pick the grid because it ends in a checkable DRAW.</figcaption></figure>
+ <figure><img src="img/M2_traces.jpg" alt="BUG and NIT hold a card reading squares 5, 1, 9"><figcaption><b>M2 · TWO TRACES</b>Same inputs, two results. The missing rule is written down: PLAYER MOVES FIRST.</figcaption></figure>
+ <figure><img src="img/M3_observed.jpg" alt="The game is unzipped on a second computer"><figcaption><b>M3 · ANOTHER COMPUTER</b>Predicted, then run somewhere else. Expected against observed.</figcaption></figure>
+ <figure><img src="img/M4_record.jpg" alt="A clipboard: stopped at title, tried keys"><figcaption><b>M4 · DON'T EXPLAIN</b>Two peers play. NIT records where they stop: keys at the title, a double-click, no turn cue.</figcaption></figure>
+ <figure><img src="img/M5_label.jpg" alt="The title now reads CLICK A SQUARE"><figcaption><b>M5 · ONE CHANGE</b>Keep the old build. Change the title label only. Replay the recorded input.</figcaption></figure>
+ <figure><img src="img/M6_route.jpg" alt="BUG demonstrates to an audience"><figcaption><b>M6 · THE SAME ROUTE</b>The demo repeats the rehearsed route, move for move.</figcaption></figure>
+ <figure><img src="img/M7_outcome.jpg" alt="NIT and BUG watch through a window"><figcaption><b>M7 · OUTCOME RECORDED</b>A recipient runs it alone. Every claim is held against the final build.</figcaption></figure>
+</div>
+
+<h2>2. The same loop, run on their game</h2>
+<p class="mute">Each lap reads left to right: a video, the game made to match it, a recorded take of that game, and the written difference. The difference is the next lap's prompt.</p>
+
+<section class="lap"><header><b>LAP 1 · ALPHA 0.4</b><span class="mute">from film M4</span></header>
+ <div class="row">
+  <div class="tile"><div class="k video">Video · the film</div><img src="img/M4_title.jpg" alt="Film frame: LAST MOVE, press any key"><p>The film shows the alpha's title: PRESS ANY KEY.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k code">Game · v0.4</div><img src="img/v04_crt_keys.jpg" alt="The game's title screen in build 0.4"><p>Coded from what the films state: TITLE, PLAY, END; the player moves first.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k video">Take · played</div><video src="video/take_v04_crt.mp4" poster="img/v04_crt_end.jpg" controls muted playsinline preload="none"></video><p>Three key presses do nothing. A double-click places two X on one move, and X wins.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k human">The difference · NIT</div><img src="img/M4_ranked.jpg" alt="NIT's board ranks three changes"><p>Ranked from observations: double-click, title label, show whose turn.</p></div>
+ </div>
+ <div class="next"><b>NEXT PROMPT</b> Make one bounded change: the title label.</div>
+</section>
+
+<section class="lap"><header><b>LAP 2 · BETA 0.5</b><span class="mute">from film M5</span></header>
+ <div class="row">
+  <div class="tile"><div class="k video">Video · the film</div><img src="img/M5_label.jpg" alt="Film frame: the title reads click a square"><p>One change: PRESS ANY KEY becomes CLICK A SQUARE.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k code">Game · v0.5</div><img src="img/v05_crt_title.jpg" alt="The game's title screen in build 0.5"><p>The label changes and nothing else does.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k video">Take · played</div><video src="video/take_v05_rust.mp4" poster="img/v05_rust_end.jpg" controls muted playsinline preload="none"></video><p>Played straight it ends in DRAW. With a double-click, X still wins.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k human">The difference · a critic</div><img src="img/v05_rust_end.jpg" alt="Build 0.5 ends with X wins"><p id="critic-short">An independent critic held the takes to six written rules. Verdict: does not pass. Two X land in one turn and X wins; no turn is shown.</p></div>
+ </div>
+ <div class="next"><b>NEXT PROMPT</b> Close NIT's two remaining items: one X per move, and show whose turn it is.</div>
+</section>
+
+<section class="lap"><header><b>LAP 3 · 0.6, TEXT TO VIDEO TO GAME</b><span class="mute">run here</span></header>
+ <div class="row">
+  <div class="tile"><div class="k text">Text · the prompt</div><p style="margin-top:0">A description of LAST MOVE on a green-phosphor screen: a title card, a grid, X in the centre, marks one at a time, DRAW. <a href="omni_A1.json">The full prompt and call record.</a></p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k video">Video A · Omni 1.2, from text</div><video src="video/omni_A1_from_text.mp4" poster="img/A1_7.5.jpg" controls playsinline preload="none"></video><p>Eight seconds, generated in 30 seconds. It invents a monitor around the screen.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k code">Game · v0.6</div><img src="img/v06_crt_play.jpg" alt="Build 0.6 during play, with a turn cue"><p>The second click is refused, and a line says whose turn it is.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k video">Take · played</div><video src="video/take_v06_crt.mp4" poster="img/v06_crt_end.jpg" controls muted playsinline preload="none"></video><p>The same double-click now places one X. The game ends in DRAW. The critic: inconclusive.</p></div>
+ </div>
+</section>
+
+<section class="lap"><header><b>LAP 4 · GAME TO VIDEO</b><span class="mute">run here</span></header>
+ <div class="row">
+  <div class="tile"><div class="k code">Game · grey box</div><img src="img/v06_grey_play.jpg" alt="The game drawn as a grey box with red crosses and blue circles"><p>The same build with no text: pale geometry, red for X, blue for O.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k video">Take · the grey box, played</div><video src="video/take_v06_grey.mp4" poster="img/v06_grey_end.jpg" controls muted playsinline preload="none"></video><p>Eight seconds of real play, ending in DRAW.</p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k video">Video A, lap 2 · Omni 1.2, from the game</div><video src="video/omni_A2_from_game.mp4" poster="img/A2_7.5.jpg" controls playsinline preload="none"></video><p>Omni is given the take and asked to keep every mark in place. <a href="omni_A2.json">Prompt and call record.</a></p></div><div class="arrow">→</div>
+  <div class="tile"><div class="k human">The difference</div><p style="margin-top:0">The final board matches square for square and DRAW appears. On the way there the video is wrong: it opens with two X and no O, and marks arrive late.</p></div>
+ </div>
+ <div class="wide"><img src="img/A2_pairs.jpg" alt="Sixteen frames: the grey-box take above and Omni's re-render below, one per second"><p class="mute">One frame per second. Top two rows: the grey-box take. Bottom two rows: Omni's re-render of it. At second 2 the game shows O then X; the video shows X and X.</p></div>
+ <div class="next"><b>NEXT PROMPT</b> The end state survives the round trip and the order of moves does not. The next lap should test the video against the game's move log, not only its last frame.</div>
+</section>
+
+<h2>3. What was run, and what was not</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>LAST MOVE v0.4, v0.5, v0.6</td><td>Built here from the films' stated rules. Not the films' own code, which the films show only in fragments.</td></tr>
+<tr><td>Five scripted takes</td><td>Recorded in a headless browser, no page errors. Move logs are in each take's state.</td></tr>
+<tr><td>Video A from text</td><td>One call to <code>gemini-omni-1.2-flash</code>, 30 seconds.</td></tr>
+<tr><td>Video A from the game</td><td>One call, 39 seconds, the grey-box take as input video. A first attempt with a film frame as a style reference did not return in ten minutes and was stopped.</td></tr>
+<tr><td>The critic</td><td id="critic-status">An AI agent that saw only frame sheets and six written rules, with no builder's notes. <a href="CRITIC.md">Its report.</a></td></tr>
+<tr><td>People</td><td>Nobody has played these builds by hand yet. v0.6 is our addition; the films stop at v0.5.</td></tr>
+</table>
+<h2>4. The critic's verdicts</h2>
+<table>
+<tr><th>Rule</th><th>Video A, from text</th><th>v0.5 straight</th><th>v0.5 double-click</th><th>v0.6 double-click</th></tr>
+<tr><td>One mark per move</td><td>kept</td><td>kept</td><td style="color:var(--red)">broken: two X</td><td>kept</td></tr>
+<tr><td>Unbeatable, ends in DRAW</td><td>kept</td><td>kept</td><td style="color:var(--red)">broken: X WINS</td><td>kept</td></tr>
+<tr><td>Turn is visible</td><td style="color:var(--red)">broken</td><td style="color:var(--red)">broken</td><td style="color:var(--red)">broken</td><td>kept</td></tr>
+<tr><td>Marks bounce after END</td><td>cannot tell</td><td>cannot tell</td><td>cannot tell</td><td>cannot tell</td></tr>
+<tr><th>Verdict</th><th></th><th>does not pass</th><th>does not pass</th><th>inconclusive</th></tr>
+</table>
+<p class="mute">v0.6 is inconclusive, not passed: the frames never show a mark bouncing after END. The generated video breaks a rule too, since it never shows whose turn it is. That is the next lap.</p>
+</main></body></html>
