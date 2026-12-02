@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAKER / CHECKER · the game of making LAST MOVE</title>
+<meta name="description" content="A game within a game. A peer plays LAST MOVE on the screen; you are NIT, the checker. Write down where they stop, keep BUG from explaining, then choose the one change the next build gets.">
+<style>
+html,body{margin:0;height:100%;background:#050505;color:#efe9dd;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 16px;box-sizing:border-box}
+canvas{width:min(100%,calc((100vh - 70px)*16/9));aspect-ratio:16/9;display:block;touch-action:manipulation;cursor:pointer;background:#050505}
+p{margin:0;color:#8a8378;text-align:center;font-size:12px}a{color:#4af6c3}
+</style></head><body>
+<div id="wrap"><canvas id="c" width="1280" height="720" aria-label="A cartoon lab: a peer plays tic-tac-toe on a monitor while NIT holds a clipboard and BUG watches."></canvas>
+<p>SPACE or tap: write it down · B or tap BUG: stop him explaining · 1 2 3 or tap a card: choose the change · <a href="index.html">LAST MOVE alone</a> · <a href="loop/index.html">the loop, lap by lap</a> · <a href="../index.html">the films</a></p></div>
+<script src="../m2/moth-kit.js"></script>
+<script>
+// MAKER / CHECKER. The game is the making of the game.
+// Inside: LAST MOVE runs on the monitor, with whatever the current build has fixed. Outside: you are NIT.
+// One lap is one playtest from the films (M4, M5): a peer plays, you record where they stop without letting BUG explain,
+// then one change is made, and the recorded input is replayed on the new build. A change with no observation behind it is refused.
+// Everything is drawn with the films' own kit (../m2/moth-kit.js), so a recording of play is a cartoon of BUG and NIT at work.
+const M=window.MOTH,PAL=M.PAL,c=document.getElementById('c'),ctx=c.getContext('2d'),Q=new URLSearchParams(location.search);
+const FIX={label:{card:'TITLE LABEL',obs:'STOPPED: TITLE\nTRIED: KEYS',code:'L'},double:{card:'DOUBLE-CLICK',obs:'DOUBLE-CLICK\n2 X ON 1 MOVE',code:'D'},turn:{card:'SHOW WHOSE TURN',obs:'PAUSED AFTER O\nNO TURN SHOWN',code:'T'}},IDS=['double','label','turn'];
+const PEERS=[{who:'peer',name:'MOSS'},{who:'peer2',name:'RUST'}];
+const S={phase:'gate',lap:0,build:4,fixed:{label:false,double:false,turn:false},obs:{},order:[],now:0,troubles:[],bugTalking:false,falseNotes:0,explained:0,hushed:0,refused:0,emptyLaps:0,outcome:'',msg:'',msgT:-9,done:false,errors:0};
+window.__game={state:S};
+let tl=null,T0=performance.now(),phaseT=0,hush=-9,noteFlash=-9,lastPick=null,replayOf=null;
+// ---------- the inner game as a timeline: what a peer does to the current build ----------
+function timeline(F){const ev=[],tr=[];let t=1.2;const E=(t,f)=>ev.push({t,f});
+ E(0,s=>{s.mode='title';s.label=F.label?'CLICK A SQUARE':'PRESS ANY KEY'});
+ if(!F.label){for(const k of[0,.75,1.5])E(t+k,s=>{s.tap=(s.tap||0)+1});tr.push({id:'label',t0:t,t1:t+2.7});t+=3.1}
+ E(t,s=>{s.mode='play';s.cells='.........';s.top=F.turn?'YOUR TURN: X':''});t+=.9;
+ const put=(t,i,m)=>E(t,s=>{const a=s.cells.split('');a[i]=m;s.cells=a.join('');if(F.turn)s.top=m==='X'?'MACHINE: O':'YOUR TURN: X'});
+ put(t,4,'X');
+ if(!F.double){put(t+.12,0,'X');tr.push({id:'double',t0:t,t1:t+2.3});put(t+.7,1,'O');put(t+.9,2,'O');put(t+2.0,3,'X');put(t+2.6,5,'O');put(t+3.4,6,'X');
+  E(t+3.5,s=>{s.mode='end';s.result='X WINS';s.top=''});t+=5.1}
+ else{put(t+.6,0,'O');let u=t+.6;if(!F.turn){tr.push({id:'turn',t0:u+.5,t1:u+3.4});E(u+.5,s=>{s.wait=true});E(u+3.4,s=>{s.wait=false});u+=3.4}
+  for(const[i,m]of[[1,'X'],[7,'O'],[3,'X'],[5,'O'],[2,'X'],[6,'O'],[8,'X']]){u+=.55;put(u,i,m)}
+  E(u+.1,s=>{s.mode='end';s.result='DRAW';s.top=''});t=u+1.7}
+ return{ev,tr,dur:t}}
+function inner(tl,t){const s={mode:'title',cells:'.........',label:'',top:'',tap:0,wait:false,steady:true};for(const e of tl.ev)if(e.t<=t)e.f(s);return s}
+// ---------- phases ----------
+function go(ph){S.phase=ph;phaseT=performance.now()}
+function startLap(){S.lap++;S.lapFalse=0;tl=timeline(S.fixed);S.troubles=tl.tr.map(x=>({...x,state:'open'}));S.bugTalking=false;S.now=0;go('watch')}
+function say(m){S.msg=m;S.msgT=performance.now()}
+function note(){if(S.phase!=='watch')return;const t=S.now,tr=S.troubles.find(x=>x.state!=='recorded'&&t>=x.t0&&t<=x.t1+.6);
+ if(!tr){S.falseNotes++;S.lapFalse=(S.lapFalse||0)+1;say(S.lapFalse>=3?'THE SHEET IS A MESS. NOTHING ON IT CAN BE TRUSTED.':'NOTHING HAPPENED THERE. A FALSE NOTE.');return}
+ if(tr.state==='explained'){say('BUG ALREADY EXPLAINED IT. THAT OBSERVATION IS SPOILED.');return}
+ tr.state='recorded';S.obs[tr.id]={lap:S.lap,build:S.build,peer:PEERS[(S.lap-1)%2].name,snap:inner(tl,t)};noteFlash=performance.now();say('RECORDED: '+FIX[tr.id].obs.replace('\n',' · '))}
+function hushBug(){if(S.phase!=='watch'||!S.bugTalking)return;S.bugTalking=false;S.hushed++;hush=performance.now();const tr=S.troubles.find(x=>x.talkOpen);if(tr)tr.talkOpen=false;say('INTERVENTION: NONE')}
+function choices(){return IDS.filter(id=>!S.fixed[id])}
+function pick(id){if(S.phase!=='board'||S.fixed[id])return;lastPick=id;
+ if(!S.obs[id]){S.refused++;say('REFUSED: NO OBSERVATION BEHIND "'+FIX[id].card+'"');return}
+ S.fixed[id]=true;S.build++;S.order.push(id);replayOf=id;tl=timeline(S.fixed);S.now=0;go('replay');say('ONE CHANGE: '+FIX[id].card+' · NOW v0.'+S.build)}
+function finish(outcome){S.outcome=outcome;S.done=true;go('end');try{history.replaceState(null,'','#h='+S.order.map(i=>FIX[i].code).join('')+'&laps='+S.lap)}catch(e){}}
+function afterWatch(){S.troubles.forEach(x=>{if(x.state==='open')x.state='missed'});
+ if((S.lapFalse||0)>=3){for(const id of Object.keys(S.obs))if(S.obs[id].lap===S.lap&&!S.fixed[id])delete S.obs[id];S.spoiled=(S.spoiled||0)+1}
+ if(!S.troubles.length)return finish('OUTCOME RECORDED');
+ if(!choices().some(id=>S.obs[id])){S.emptyLaps++;if(S.emptyLaps>=3)return finish('SUBMITTED UNTESTED');say('NOTHING RECORDED. NOTHING CAN CHANGE. RUN IT AGAIN.');return startLap()}
+ S.emptyLaps=0;go('board')}
+function step(dt){const ph=S.phase,el=(performance.now()-phaseT)/1000;
+ if(ph==='watch'){S.now+=dt;for(const x of S.troubles){            // BUG wants to explain each trouble as it starts
+   if(x.state!=='explained'&&x.talk==null&&S.now>=x.t0+.45){x.talk=S.now;x.talkOpen=true;S.bugTalking=true}
+   if(x.talkOpen&&S.now>=x.talk+1.7){x.talkOpen=false;S.bugTalking=false;if(x.state==='open'){x.state='explained';S.explained++;say('BUG EXPLAINED. THE PEER NEVER GOT STUCK. NOTHING TO RECORD.')}}}
+  if(S.now>=tl.dur)afterWatch()}
+ if(ph==='replay'){S.now+=dt*2.1;if(S.now>=tl.dur+1.2){if(!choices().length&&!tl.tr.length)finish('OUTCOME RECORDED');else startLap()}}
+ if(ph==='board'&&Q.has('auto')&&el>1.4){const id=choices().find(i=>S.obs[i]);if(id)pick(id)}}
+// ---------- input ----------
+const BUGBOX={x:250,y:470,w:170,h:215};
+function tap(x,y){if(S.phase==='gate')return startLap();if(S.phase==='end'){location.hash='';return location.reload()}
+ if(S.phase==='watch'){if(x>BUGBOX.x&&x<BUGBOX.x+BUGBOX.w&&y>BUGBOX.y&&y<BUGBOX.y+BUGBOX.h)return hushBug();return note()}
+ if(S.phase==='board'){choices().forEach((id,i)=>{const r=cardRect(i);if(x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h)pick(id)})}}
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();tap((e.clientX-r.left)*1280/r.width,(e.clientY-r.top)*720/r.height)});
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(S.phase==='gate')startLap();else if(S.phase==='watch')note()}
+ if(e.key==='b'||e.key==='B')hushBug();if(S.phase==='board'&&'123'.includes(e.key)){const id=choices()[+e.key-1];if(id)pick(id)}if(e.key==='r'||e.key==='R'){location.hash='';location.reload()}});
+// ---------- drawing, in the films' kit ----------
+const cardRect=i=>({x:420+i*270,y:380,w:240,h:92});
+function draw(){const now=performance.now(),T=(now-T0)/1000,g=new M.Kit(ctx,T,Math.floor(T*24)),ph=S.phase;
+ ctx.fillStyle='#050505';ctx.fillRect(0,0,1280,720);g.room({horizon:540});g.glow(830,340,430,'rgba(74,246,195,.07)');
+ const peer=PEERS[Math.max(0,S.lap-1)%2],st=tl?inner(tl,Math.min(S.now,tl.dur)):{mode:'title',label:'PRESS ANY KEY',steady:false};
+ const open=S.troubles.find(x=>S.now>=x.t0&&S.now<=x.t1&&ph==='watch');
+ g.desk(830,572,470);g.crt(830,560,1.7,g.lastMove(st),{});
+ // build label on the wall, observation slips pinned at the right
+ g.note(150,96,1.25,(S.build===4?'ALPHA':'BETA')+' v0.'+S.build+'\nPLAYTEST '+Math.max(1,S.lap),{w:150,h:50});
+ Object.keys(S.obs).forEach((id,i)=>g.note(1150,150+i*84,1.1,S.obs[id].peer+' · v0.'+S.obs[id].build+'\n'+FIX[id].obs,{w:190,h:62,col:S.fixed[id]?'#cfd8c0':'#f3e6b8',rot:(i%2?.03:-.03)}));
+ Object.keys(S.obs).forEach((id,i)=>{if(S.fixed[id])g.text('FIXED',1150,150+i*84+52,{size:13,color:'#2e8a5a',align:'center',weight:700})});
+ // the three bugs
+ const stuck=!!open,tapping=ph==='watch'&&st.mode==='title'&&st.tap>0&&st.tap<4&&!S.fixed.label;
+ if(ph!=='gate')g.moth(575,676,{who:peer.who,s:1.15,f:.75,lx:.8,ly:-.2,ex:st.mode==='end'?(st.result==='X WINS'?'laugh':'neutral'):stuck?(open.id==='turn'?'sleepy':open.id==='double'?'surprised':'worried'):'focused',aR:tapping||(ph!=='board'&&st.mode==='play'&&!st.wait)?1.5+.25*Math.sin(T*9):.5,wing:.35});
+ const talking=S.bugTalking&&ph==='watch',hushed=now-hush<900;
+ g.moth(335,678,{who:'bug',s:1.2,f:.55,lx:.9,ly:-.1,ex:hushed?'annoyed':talking?'worried':ph==='replay'?'determined':ph==='end'?(S.outcome==='OUTCOME RECORDED'?'proud':'sad'):'neutral',talk:talking?1:0,lean:talking?.16:0,aR:talking?1.7:.4,wing:talking?.7:.4,hold:ph==='board'||ph==='replay'?{L:'pencil'}:null});
+ if(talking){g.note(335,440,1.05,'"NO, WAIT, YOU JUST\nHAVE TO..."',{w:200,h:50,col:'#f6d9cf'});g.text('TAP BUG OR PRESS B',335,486,{size:12,color:PAL.red,align:'center',weight:700})}
+ g.moth(150,682,{who:'nit',s:1.2,f:.5,lx:.9,ly:-.15,ex:now-noteFlash<900?'focused':hushed?'determined':ph==='board'?'skeptic':'neutral',aR:now-noteFlash<500?1.6:hushed?2.0:1.0,bR:1.2,hold:{R:'clipboard'}});
+ if(now-noteFlash<900)g.pencil(210,520,1.3,-.5+Math.sin(T*30)*.2);
+ // prompts
+ const cap=(s,col)=>{ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,676,1280,44);g.text(s,640,704,{size:17,color:col||PAL.ink,align:'center',weight:600})};
+ if(ph==='gate'){ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(0,0,1280,720);g.text('MAKER / CHECKER',640,250,{size:54,color:PAL.hi,align:'center',weight:700});
+  g.text('the game is the making of the game',640,292,{size:20,color:PAL.ink,align:'center'});
+  ['A peer plays LAST MOVE on the screen. You are NIT, the checker.','When the peer gets stuck, WRITE IT DOWN (space, or tap).','When BUG starts to explain, STOP HIM (B, or tap BUG). An explained problem is no evidence.','Then pick ONE change. A change with no observation behind it is refused.'].forEach((l,i)=>g.text(l,640,356+i*30,{size:17,color:PAL.ink,align:'center'}));
+  g.text('TAP TO START THE FIRST PLAYTEST',640,520,{size:20,color:PAL.phos,align:'center',weight:700})}
+ if(ph==='watch')cap(stuck&&open.state==='open'?'SOMETHING IS HAPPENING AT THE SCREEN':peer.name+' PLAYS v0.'+S.build+'.  SPACE: WRITE IT DOWN  ·  B: STOP BUG',stuck&&open.state==='open'?PAL.hi:PAL.ink);
+ if(ph==='board'){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(380,300,860,220);g.text('ONE CHANGE FOR v0.'+(S.build+1)+'.  WHICH HAS AN OBSERVATION BEHIND IT?',810,345,{size:18,color:PAL.ink,align:'center',weight:600});
+  choices().forEach((id,i)=>{const r=cardRect(i),bad=lastPick===id&&!S.obs[id];g.rrect(r.x,r.y,r.w,r.h,8,bad?'#3a1712':'#f3ecd9',bad?PAL.red:PAL.line,3);g.text((i+1)+'  '+FIX[id].card,r.x+r.w/2,r.y+40,{size:19,color:bad?PAL.red:'#2a2015',align:'center',weight:700});
+   g.text(S.obs[id]?'observed · '+S.obs[id].peer:bad?'REFUSED':'no observation',r.x+r.w/2,r.y+68,{size:13,color:S.obs[id]?'#2e8a5a':bad?PAL.red:'#8a8378',align:'center'})});cap('YOU ARE THE MAKER NOW.  1 2 3 OR TAP A CARD')}
+ if(ph==='replay'){const ok=!tl.tr.some(x=>x.id===replayOf)&&S.now>tl.dur*.5;g.note(1150,430,1.15,'REPLAY · v0.'+S.build+'\nexpect: '+(replayOf==='label'?'click, play':replayOf==='double'?'one X per move':'no pause')+'\nobserved: '+(ok?'same  ✓':'...'),{w:200,h:74,col:'#f3ecd9'});cap('THE RECORDED INPUT, REPLAYED ON THE NEW BUILD')}
+ if(ph==='end'){ctx.fillStyle='rgba(0,0,0,.74)';ctx.fillRect(0,0,1280,720);const good=S.outcome==='OUTCOME RECORDED';g.text(S.outcome,640,210,{size:50,color:good?PAL.phos:PAL.red,align:'center',weight:700});
+  const lines=good?['v0.4'+S.order.map((id,i)=>'  →  v0.'+(5+i)+' '+FIX[id].card).join(''),S.lap+' playtests · '+S.hushed+' times BUG was stopped · '+S.explained+' problems explained away','false notes '+S.falseNotes+' · changes refused '+S.refused,'Every change in this build has an observation behind it.']:['Three playtests, nothing written down.','BUG ships v0.'+S.build+' as it is. Every computer: NOT TESTED.'];
+  lines.forEach((l,i)=>g.text(l,640,290+i*40,{size:i?18:20,color:PAL.ink,align:'center'}));g.text('TAP TO RUN IT AGAIN',640,520,{size:18,color:PAL.hi,align:'center',weight:700})}
+ if(now-S.msgT<2600&&ph!=='gate'&&ph!=='end'){ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(240,14,800,40);g.text(S.msg,640,40,{size:17,color:PAL.hi,align:'center',weight:700})}
+ M.post(ctx,T,{vig:.45})}
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;try{step(dt);draw()}catch(e){S.errors++;if(S.errors<3)console.error(e)}requestAnimationFrame(frame)}
+if(Q.has('autostart'))startLap();requestAnimationFrame(frame);
+</script></body></html>

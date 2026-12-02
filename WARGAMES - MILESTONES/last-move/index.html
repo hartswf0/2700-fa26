@@ -63,5 +63,5 @@ function draw(){g.fillStyle=P.bg;g.fillRect(0,0,W,H);if(!GREY){g.shadowColor='#3
  if(!GREY){g.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4)g.fillRect(0,y,W,1);text('v'+V,W-24,H-20,16,'right')}
  requestAnimationFrame(draw)}
 draw();
-document.getElementById('nav').innerHTML='<span>build</span>'+['0.4','0.5','0.6'].map(v=>`<a class="${v===V?'on':''}" href="?v=${v}${GREY?'&look=grey':''}">v${v}</a>`).join('')+`<a href="?v=${V}${GREY?'':'&look=grey'}">${GREY?'screen look':'grey box'}</a><a href="../index.html">the films</a><span>click a square · 1–9 · R restarts</span>`;
+document.getElementById('nav').innerHTML='<span>build</span>'+['0.4','0.5','0.6'].map(v=>`<a class="${v===V?'on':''}" href="?v=${v}${GREY?'&look=grey':''}">v${v}</a>`).join('')+`<a href="?v=${V}${GREY?'':'&look=grey'}">${GREY?'screen look':'grey box'}</a><a href="studio.html">MAKER / CHECKER</a><a href="../index.html">the films</a><span>click a square · 1–9 · R restarts</span>`;
 </script></body></html>
