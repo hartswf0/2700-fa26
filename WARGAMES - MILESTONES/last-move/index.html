@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAST MOVE · the game BUG and NIT build</title>
-<meta name="description" content="LAST MOVE, the tic-tac-toe game against the machine that BUG and NIT build across the seven WarGames milestone films, playable at each recorded version or as the build you made in MAKER / CHECKER.">
+<title>LAST MOVE · the games BUG and NIT build</title>
+<meta name="description" content="The three machines from the WarGames milestone films as playable games: the grid (LAST MOVE), the dial (LAST TURN) and the button (LAST PRESS), at a recorded version or as the build you made in MAKER / CHECKER.">
 <style>
 html,body{margin:0;height:100%;background:#0a0d0c;color:#9fe8c8;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}
 #wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 16px;box-sizing:border-box}
@@ -13,64 +13,82 @@ nav a.on{background:#9fe8c8;color:#0a0d0c}
 nav span,#made{color:#6a9a88;text-align:center}
 </style></head><body>
 <div id="wrap">
- <canvas id="c" width="1280" height="720" aria-label="LAST MOVE: a three by three grid. You are X, the machine is O."></canvas>
+ <canvas id="c" width="1280" height="720" aria-label="A game on a green screen: a grid, a dial or a button, depending on the build."></canvas>
  <div id="made"></div><nav id="nav"></nav>
 </div>
 <script>
-// LAST MOVE. Rules taken from the milestone films (../index.html, "What the film shows"):
-//   M2  states TITLE → PLAY → END; a written rule says who moves first; after END a new mark must not change the result.
-//   M3  the X is a picture that has to travel with the zip.
-//   M4  alpha 0.4 as two peers met it: PRESS ANY KEY but keys do nothing; a double-click places two X on one move; no turn cue.
-//   M5  one bounded change at a time; an unchecked second change can remove the end check.
-// ?v=0.4|0.5|0.6 picks a recorded build. ?b=LETTERS is a build made in studio.html:
-//   L title label fixed · D one X per move · T turn shown · O the machine moves first · R a mark after END starts a new game
-//   M the X picture is missing · N the end check is gone. ?look=grey draws the grey box: pale geometry, flat colours, no text.
-const Q=new URLSearchParams(location.search),V=['0.4','0.5','0.6'].includes(Q.get('v'))?Q.get('v'):'0.5',B=Q.get('b'),GREY=Q.get('look')==='grey';
+// Three machines, from film M1 (../index.html): the grid, the dial and the button. Each is a small game against the machine.
+//   grid    LAST MOVE   tic-tac-toe. A full board with no line is a DRAW.
+//   dial    LAST TURN   stop the needle in the arc, five times. One miss ends it.
+//   button  LAST PRESS  a count runs down. Press and it is over; let it reach zero and you win.
+// ?g=grid|dial|button picks the machine. ?v=0.4|0.5|0.6 picks a recorded build. ?b=LETTERS is a build made in studio.html:
+//   L title label fixed · D one action per click · T the turn or count is shown · O the machine acts first
+//   R a click after END starts a new game · M the picture is missing · N the end check is gone.
+// ?look=grey draws the grey box: pale geometry, flat colours, no text.
+const Q=new URLSearchParams(location.search),G=['grid','dial','button'].includes(Q.get('g'))?Q.get('g'):'grid',V=['0.4','0.5','0.6'].includes(Q.get('v'))?Q.get('v'):'0.5',B=Q.get('b'),GREY=Q.get('look')==='grey';
 const F=B!=null?{label:B.includes('L'),oneX:B.includes('D'),turn:B.includes('T'),first:B.includes('O')?'O':'X',after:B.includes('R')?'restart':'bounce',missing:B.includes('M'),noEnd:B.includes('N')}
  :{label:V!=='0.4',oneX:V==='0.6',turn:V==='0.6',first:'X',after:'bounce',missing:false,noEnd:false};
+const NAME={grid:['L A S T   M O V E','A  G A M E  O F  X  A N D  O','C L I C K   A   S Q U A R E'],dial:['L A S T   T U R N','A  G A M E  O F  O N E  D I A L','C L I C K   T O   S T O P   I T'],button:['L A S T   P R E S S','A  G A M E  O F  O N E  B U T T O N','C L I C K   T O   B E G I N']}[G];
 const c=document.getElementById('c'),g=c.getContext('2d'),W=1280,H=720,CELL=150,GX=W/2-CELL*1.5,GY=H/2-CELL*1.5+18;
-const S={v:B!=null?'made:'+B:V,flags:F,look:GREY?'grey':'crt',state:'TITLE',cells:Array(9).fill(''),turn:F.first,result:'',moves:0,bounced:0,keysIgnored:0,doubleX:0,games:1,log:[]};
-window.__game={state:S};
+const S={game:G,v:B!=null?'made:'+B:V,flags:F,look:GREY?'grey':'crt',state:'TITLE',cells:Array(9).fill(''),turn:F.first,result:'',moves:0,bounced:0,keysIgnored:0,doubleX:0,games:1,round:0,ang:0,spinning:false,count:8,running:false,log:[]};
+window.__game={state:S};let lastClick=-9e9,arc={a:1.2,w:1.0};
+const end=r=>{S.state='END';S.result=r;S.log.push('END '+r)};
+// ---------- grid ----------
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const winner=b=>{for(const[a,d,e]of LINES)if(b[a]&&b[a]===b[d]&&b[a]===b[e])return b[a];return''},full=b=>b.every(x=>x);
 function mm(b,me){const w=winner(b);if(w)return{s:w==='O'?1:-1};if(full(b))return{s:0};let best={s:me==='O'?-2:2,i:-1};
  for(let i=0;i<9;i++)if(!b[i]){b[i]=me;const r=mm(b,me==='O'?'X':'O');b[i]='';if(me==='O'?r.s>best.s:r.s<best.s)best={s:r.s,i}}return best}
-function checkEnd(){const w=winner(S.cells);if(w){S.state='END';S.result=w+' WINS'}else if(full(S.cells)&&!F.noEnd){S.state='END';S.result='DRAW'}if(S.state==='END')S.log.push('END '+S.result)}
+function checkEnd(){const w=winner(S.cells);if(w)end(w+' WINS');else if(full(S.cells)&&!F.noEnd)end('DRAW')}
 function machineMove(){if(S.state!=='PLAY')return;if(F.oneX&&S.turn!=='O')return;
  const m=S.cells.every(x=>!x)?{i:8}:mm(S.cells.slice(),'O');if(m.i>=0){S.cells[m.i]='O';S.moves++;S.log.push('O '+(m.i+1))}S.turn='X';checkEnd()}
-function begin(){S.state='PLAY';S.cells=Array(9).fill('');S.result='';S.turn=F.first;S.log.push('PLAY');if(F.first==='O')setTimeout(machineMove,520)}
-function place(i){
+function gridClick(i){if(i<0||S.cells[i])return;if(F.oneX&&S.turn!=='X')return;if(S.turn!=='X')S.doubleX++;
+ S.cells[i]='X';S.moves++;S.log.push('X '+(i+1));S.turn='O';checkEnd();if(S.state==='PLAY')setTimeout(machineMove,520)}
+// ---------- dial ----------
+const inArc=()=>{let d=((S.ang-arc.a)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;return Math.abs(d)<=arc.w/2};
+function stopDial(){if(inArc()){S.round++;S.moves++;S.log.push('STOP '+S.round);arc={a:(arc.a+2.1+S.round*.7)%(Math.PI*2),w:Math.max(.5,1.0-S.round*.1)};if(S.round>=5&&!F.noEnd)end('HELD FIVE TURNS')}else end('MISSED')}
+function dialClick(dbl){if(!S.spinning){if(dbl&&F.oneX)return;S.spinning=true;S.log.push('SPIN');return}if(dbl){if(F.oneX)return;S.doubleX++}stopDial()}
+// ---------- button ----------
+function buttonClick(dbl){if(dbl){if(F.oneX)return;S.doubleX++;return end('PRESSED. NOBODY WINS.')}if(!S.running){S.running=true;S.log.push('COUNT');return}S.moves++;end('PRESSED. NOBODY WINS.')}
+// ---------- shared ----------
+function begin(){S.state='PLAY';S.cells=Array(9).fill('');S.result='';S.turn=F.first;S.round=0;S.count=8;S.spinning=S.running=F.first==='O';arc={a:1.2,w:1.0};S.log.push('PLAY');if(G==='grid'&&F.first==='O')setTimeout(machineMove,520)}
+function click(i){const now=performance.now(),dbl=now-lastClick<350;lastClick=now;
  if(S.state==='TITLE')return begin();
- if(S.state==='END'){if(F.after==='restart'){S.games++;return begin()}S.bounced++;S.flash=performance.now();return}   // the result does not change
- if(i<0||S.cells[i])return;
- if(F.oneX&&S.turn!=='X')return;
- if(S.turn!=='X')S.doubleX++;                                                  // the second click lands before the machine answers
- S.cells[i]='X';S.moves++;S.log.push('X '+(i+1));S.turn='O';checkEnd();
- if(S.state==='PLAY')setTimeout(machineMove,520)}
+ if(S.state==='END'){if(F.after==='restart'){S.games++;return begin()}S.bounced++;S.flash=now;return}   // the result does not change
+ if(G==='grid')gridClick(i);else if(G==='dial')dialClick(dbl);else buttonClick(dbl)}
 const cellAt=(x,y)=>{const cx=Math.floor((x-GX)/CELL),cy=Math.floor((y-GY)/CELL);return cx<0||cx>2||cy<0||cy>2?-1:cy*3+cx};
-c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();place(cellAt((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height))});
+c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();click(cellAt((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height))});
 addEventListener('keydown',e=>{if(S.state==='TITLE'){S.keysIgnored++;S.log.push('KEY ignored')}                // what MOSS met at the title
- if(S.state==='PLAY'&&e.key>='1'&&e.key<='9')place(+e.key-1);if(e.key==='r'||e.key==='R')location.reload()});
+ if(S.state==='PLAY'&&G==='grid'&&e.key>='1'&&e.key<='9')click(+e.key-1);if(e.key==='r'||e.key==='R')location.reload()});
 // ---------- drawing ----------
 const P=GREY?{bg:'#d9d9d6',line:'#a9a9a4',x:'#e0442e',o:'#2b62d9',ink:'#a9a9a4'}:{bg:'#07120f',line:'#56d6a8',x:'#8ff5cf',o:'#8ff5cf',ink:'#8ff5cf'};
-function mark(i,m){const x=GX+(i%3)*CELL+CELL/2,y=GY+Math.floor(i/3)*CELL+CELL/2,r=44;g.lineWidth=GREY?18:9;g.lineCap=GREY?'butt':'round';g.strokeStyle=m==='X'?P.x:P.o;g.beginPath();
- if(m==='X'&&F.missing){g.strokeStyle='#e0523c';g.lineWidth=5;g.strokeRect(x-r,y-r,r*2,r*2);g.stroke();if(!GREY){g.font='64px ui-monospace,monospace';g.textAlign='center';g.fillStyle='#e0523c';g.fillText('?',x,y+22)}return}
- if(m==='X'){g.moveTo(x-r,y-r);g.lineTo(x+r,y+r);g.moveTo(x+r,y-r);g.lineTo(x-r,y+r)}else g.arc(x,y,r,0,7);g.stroke()}
 function text(s,x,y,px,a='center'){if(GREY)return;g.font=`${px}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign=a;g.fillStyle=P.ink;g.fillText(s,x,y)}
-function draw(){g.fillStyle=P.bg;g.fillRect(0,0,W,H);if(!GREY){g.shadowColor='#3fd6a0';g.shadowBlur=14}
- if(S.state==='TITLE'){text('L A S T   M O V E',W/2,H/2-60,72);text('A  G A M E  O F  X  A N D  O',W/2,H/2+4,24);text(F.label?'C L I C K   A   S Q U A R E':'P R E S S   A N Y   K E Y',W/2,H/2+92,28);
+function qbox(x,y,r){g.strokeStyle='#e0523c';g.lineWidth=5;g.strokeRect(x-r,y-r,r*2,r*2);if(!GREY){g.font=r*1.4+'px ui-monospace,monospace';g.textAlign='center';g.fillStyle='#e0523c';g.fillText('?',x,y+r*.5)}}
+function mark(i,m){const x=GX+(i%3)*CELL+CELL/2,y=GY+Math.floor(i/3)*CELL+CELL/2,r=44;if(m==='X'&&F.missing)return qbox(x,y,r);g.lineWidth=GREY?18:9;g.lineCap=GREY?'butt':'round';g.strokeStyle=m==='X'?P.x:P.o;g.beginPath();
+ if(m==='X'){g.moveTo(x-r,y-r);g.lineTo(x+r,y+r);g.moveTo(x+r,y-r);g.lineTo(x-r,y+r)}else g.arc(x,y,r,0,7);g.stroke()}
+let lastT=performance.now();
+function draw(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+ if(S.state==='PLAY'&&G==='dial'&&S.spinning)S.ang=(S.ang+dt*(2.2+S.round*.55))%(Math.PI*2);
+ if(S.state==='PLAY'&&G==='button'&&S.running){S.count=Math.max(0,S.count-dt);if(S.count<=0&&!F.noEnd)end('NOT PRESSED. THE ONLY WINNING MOVE.')}
+ g.fillStyle=P.bg;g.fillRect(0,0,W,H);if(!GREY){g.shadowColor='#3fd6a0';g.shadowBlur=14}
+ if(S.state==='TITLE'){text(NAME[0],W/2,H/2-60,72);text(NAME[1],W/2,H/2+4,24);text(F.label?NAME[2]:'P R E S S   A N Y   K E Y',W/2,H/2+92,28);
   if(GREY){g.fillStyle=P.line;g.fillRect(W/2-300,H/2-110,600,70);g.fillRect(W/2-180,H/2+66,360,34)}}
- else{g.strokeStyle=P.line;g.lineWidth=GREY?12:6;g.lineCap='butt';g.beginPath();for(const k of[1,2]){g.moveTo(GX+k*CELL,GY);g.lineTo(GX+k*CELL,GY+CELL*3);g.moveTo(GX,GY+k*CELL);g.lineTo(GX+CELL*3,GY+k*CELL)}g.stroke();
-  S.cells.forEach((m,i)=>m&&mark(i,m));
-  if(F.turn&&S.state==='PLAY')text(S.turn==='X'?'YOUR TURN: X':'MACHINE: O',GX,GY-34,26,'left');
-  if(S.state==='END'){const fl=S.flash&&performance.now()-S.flash<260;text(S.result,W/2,GY+CELL*3+62,fl?52:44);
-   if(GREY){g.fillStyle=P.line;g.fillRect(W/2-90,GY+CELL*3+26,180,40)}}}
+ else if(G==='grid'){g.strokeStyle=P.line;g.lineWidth=GREY?12:6;g.lineCap='butt';g.beginPath();for(const k of[1,2]){g.moveTo(GX+k*CELL,GY);g.lineTo(GX+k*CELL,GY+CELL*3);g.moveTo(GX,GY+k*CELL);g.lineTo(GX+CELL*3,GY+k*CELL)}g.stroke();
+  S.cells.forEach((m,i)=>m&&mark(i,m));if(F.turn&&S.state==='PLAY')text(S.turn==='X'?'YOUR TURN: X':'MACHINE: O',GX,GY-34,26,'left')}
+ else if(G==='dial'){const cx=W/2,cy=H/2+10,R=210;g.lineWidth=GREY?12:6;g.strokeStyle=P.line;g.beginPath();g.arc(cx,cy,R,0,7);g.stroke();
+  g.lineWidth=GREY?30:22;g.strokeStyle=GREY?P.o:P.x;g.beginPath();g.arc(cx,cy,R,arc.a-arc.w/2,arc.a+arc.w/2);g.stroke();
+  const nx=cx+Math.cos(S.ang)*(R-26),ny=cy+Math.sin(S.ang)*(R-26);if(F.missing)qbox(nx,ny,30);else{g.lineWidth=GREY?16:9;g.lineCap='round';g.strokeStyle=GREY?P.x:'#e8c070';g.beginPath();g.moveTo(cx,cy);g.lineTo(nx,ny);g.stroke()}
+  if(F.turn&&S.state==='PLAY')text('TURN '+Math.min(5,S.round+1)+' OF 5',cx,cy+R+62,26);if(S.state==='PLAY'&&!S.spinning)text('CLICK TO SET IT TURNING',cx,cy-R-30,22)}
+ else{const cx=W/2,cy=H/2+20;if(F.missing)qbox(cx,cy,90);else{g.lineWidth=GREY?12:6;g.strokeStyle=P.line;g.beginPath();g.arc(cx,cy,120,0,7);g.stroke();g.fillStyle=GREY?P.x:'#b3422f';g.beginPath();g.arc(cx,cy,92,0,7);g.fill()}
+  text('PRESS TO WIN',cx,cy-170,30);if(F.turn&&S.state==='PLAY')text(S.running?String(Math.ceil(S.count)):'CLICK ANYWHERE TO START THE COUNT',cx,cy+210,S.running?64:22);
+  if(GREY&&S.state==='PLAY'){g.fillStyle=P.line;g.fillRect(cx-200,cy+170,400*(S.count/8),30)}}
+ if(S.state==='END'){const fl=S.flash&&now-S.flash<260;text(S.result,W/2,H-38,fl?44:36);if(GREY){g.fillStyle=P.line;g.fillRect(W/2-90,H-66,180,36)}}
  g.shadowBlur=0;
- if(!GREY){g.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4)g.fillRect(0,y,W,1);text(B!=null?'made · '+(B||'as first built'):'v'+V,W-24,H-20,16,'right')}
+ if(!GREY){g.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4)g.fillRect(0,y,W,1);text(B!=null?'made · '+G+' · '+(B||'as first built'):'v'+V,W-24,24,16,'right')}
  requestAnimationFrame(draw)}
-draw();
-const lk=(q,t,on)=>`<a class="${on?'on':''}" href="?${q}">${t}</a>`,cur=B!=null?'b='+encodeURIComponent(B):'v='+V;
-document.getElementById('nav').innerHTML='<span>build</span>'+['0.4','0.5','0.6'].map(v=>lk('v='+v+(GREY?'&look=grey':''),'v'+v,B==null&&v===V)).join('')+lk(cur+(GREY?'':'&look=grey'),GREY?'screen look':'grey box')+'<a href="studio.html">MAKER / CHECKER</a><a href="../index.html">the films</a><span>click a square · 1–9 · R restarts</span>';
-if(B!=null){const ship=[];if(!F.label)ship.push('the title still says PRESS ANY KEY');if(!F.oneX)ship.push('a double-click places two X');if(!F.turn)ship.push('no turn is shown');if(F.missing)ship.push('the X picture is missing');if(F.noEnd)ship.push('a full board never says DRAW');
- document.getElementById('made').textContent='This is a build made in MAKER / CHECKER. '+(F.first==='O'?'The machine moves first. ':'You move first. ')+(F.after==='restart'?'A mark after the end starts a new game. ':'')+(ship.length?'It shipped with: '+ship.join('; ')+'.':'Nothing known was left unfixed.')}
+requestAnimationFrame(draw);
+const lk=(q,t,on)=>`<a class="${on?'on':''}" href="?${q}">${t}</a>`,cur='g='+G+'&'+(B!=null?'b='+encodeURIComponent(B):'v='+V);
+document.getElementById('nav').innerHTML=['grid','dial','button'].map(x=>lk('g='+x+'&'+(B!=null?'b='+encodeURIComponent(B):'v='+V),'the '+x,x===G)).join('')+'<span>build</span>'+['0.4','0.5','0.6'].map(v=>lk('g='+G+'&v='+v+(GREY?'&look=grey':''),'v'+v,B==null&&v===V)).join('')+lk(cur+(GREY?'':'&look=grey'),GREY?'screen look':'grey box')+'<a href="studio.html">MAKER / CHECKER</a><a href="../index.html">the films</a>';
+if(B!=null){const ship=[],act={grid:'places two X',dial:'counts two turns',button:'ends it at once'}[G],cue={grid:'no turn is shown',dial:'no turn count is shown',button:'no count is shown'}[G],fin={grid:'a full board never says DRAW',dial:'it never stops after five turns',button:'the count reaches zero and nothing happens'}[G];
+ if(!F.label)ship.push('the title still says PRESS ANY KEY');if(!F.oneX)ship.push('a double-click '+act);if(!F.turn)ship.push(cue);if(F.missing)ship.push('a picture is missing');if(F.noEnd)ship.push(fin);
+ document.getElementById('made').textContent='This is a build made in MAKER / CHECKER. '+(F.first==='O'?'The machine acts first. ':'You act first. ')+(F.after==='restart'?'A click after the end starts a new game. ':'')+(ship.length?'It shipped with: '+ship.join('; ')+'.':'Nothing known was left unfixed.')}
 </script></body></html>
