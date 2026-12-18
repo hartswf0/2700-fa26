@@ -1,0 +1,1093 @@
+{
+  "title": "Folio",
+  "subtitle": "A motion index to Luigi Serafini’s Codex Seraphinianus",
+  "scope": "A selection across all eleven chapters and the end leaf. The four-digit numbers identify gallery files. They may skip numbers and do not indicate printed pagination. These are original titles and proposals. The selection is independent of the author and publishers.",
+  "sources": {
+    "album": "https://www.flickr.com/photos/nerdcoreblog/albums/72157627953793229",
+    "publisher": "https://www.rizzoliusa.com/book/9780847871049/",
+    "calvino": "https://weirditaly.com/2016/04/30/codex-seraphinianus-surreal-encyclopedia-luigi-serafini/",
+    "duke": "https://blogs.library.duke.edu/preservation/2021/04/02/quick-pics-things-that-make-you-go-huh/",
+    "cinema": "https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/cyberiad/",
+    "lineage": "https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/lineage/",
+    "bolas": "https://hartswf0.github.io/bolas/paeleo/scion/",
+    "artist": "Luigi Serafini",
+    "gallery": "Rene Walter (walt74), 356 photographs on Flickr. See 0005 for the Abbeville imprint. The 416-page Rizzoli anniversary edition is a separate reference."
+  },
+  "order": [
+    "Migration",
+    "Crossing",
+    "Queue",
+    "Knot",
+    "Span",
+    "Dust"
+  ],
+  "priorities": [
+    "Crossing",
+    "Span",
+    "Knot",
+    "Queue",
+    "Dust"
+  ],
+  "experiments": [
+    {
+      "name": "What can a mark carry?",
+      "chapters": [
+        "Migration",
+        "Crossing"
+      ],
+      "echo": "world-saved",
+      "pair": 0,
+      "brief": "The tree leaves a line behind it. Touch the line to find a road. The viewer who follows the bead can read the sentence without deciphering a letter.",
+      "cyberiad": "When Words Operate",
+      "film": "How the World Was Saved",
+      "url": "https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/lineage/#/world-saved"
+    },
+    {
+      "name": "Who pulls whom?",
+      "chapters": [
+        "Queue",
+        "Knot"
+      ],
+      "echo": "seventh-sally",
+      "pair": 1,
+      "brief": "A person at the back stops the machine at the front. Its belt slips the wheel and rises into the air. Let the reader catch it by one end.",
+      "cyberiad": "When Models Become Worlds",
+      "film": "The Seventh Sally",
+      "url": "https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/lineage/#/seventh-sally"
+    },
+    {
+      "name": "Who pays for the pull?",
+      "chapters": [
+        "Span",
+        "Dust"
+      ],
+      "echo": "altruizine",
+      "pair": 2,
+      "brief": "An action that felt harmless on the last page darkens a neighborhood. At the end the missing lights run out of the book like sand.",
+      "cyberiad": "When Description Exceeds Understanding",
+      "film": "Altruizine",
+      "url": "https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/lineage/#/altruizine"
+    }
+  ],
+  "entries": [
+    {
+      "id": "F01",
+      "chapter": 1,
+      "section": "Plants",
+      "title": "Migration",
+      "scans": [
+        {
+          "id": "0034",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323513485/in/album-72157627953793229"
+        },
+        {
+          "id": "0035",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323426647/in/album-72157627953793229"
+        }
+      ],
+      "status": "Film",
+      "duration_s": 42,
+      "programme": 1,
+      "priority": null,
+      "observed": "A tree lifts free of its hole. Other trees lie on their sides at sea, each trailing a wake.",
+      "interpretation": "The roots turn like screws. A cyan wake writes a line. Six seeds land on it in time. The seventh tree sends its seed into the page number.",
+      "rationale": "The empty place is legible before anything fills it. The last frame provides the next film with both a line and a seed.",
+      "viewer_test": "At 28.45 seconds, point to the empty place. Let the last seed land.",
+      "operators": [
+        {
+          "id": 43,
+          "title": "Collage Graph Rewriting — Identity Change Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s43"
+        },
+        {
+          "id": 7,
+          "title": "Peter Foldès — Drawn Metamorphosis",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s7"
+        },
+        {
+          "id": 74,
+          "title": "The Falls — A World Emerging From a Directory",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s74"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "chapter": 1,
+      "section": "Plants",
+      "title": "Harvest",
+      "scans": [
+        {
+          "id": "0041",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323515565/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "A succession of panels takes a chair through sprouting, cutting and a row of finished seats.",
+      "interpretation": "Sit down. The next chair grows to fit the bend of your back. Stand up and leave the posture in the wood.",
+      "rationale": "An empty seat makes a surprisingly good portrait. Use this to open another volume.",
+      "viewer_test": "Show three seats and ask which sitter has just left.",
+      "operators": [
+        {
+          "id": 33,
+          "title": "Inverse Kinematics — Contact and Reach Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s33"
+        },
+        {
+          "id": 41,
+          "title": "Secondary Dynamics — Inertia and Restraint Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s41"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "chapter": 1,
+      "section": "Plants",
+      "title": "Bud",
+      "scans": [
+        {
+          "id": "0015",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324124714/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "One branching shape repeats. Flecks of yellow move to different tips.",
+      "interpretation": "Pluck a tip to play its interval. In the next drawing the same note has moved one fork down.",
+      "rationale": "Use the row as a score between films. The pattern needs no cutaway.",
+      "viewer_test": "Can the next sounding fork be picked in silence?",
+      "operators": [
+        {
+          "id": 6,
+          "title": "John Whitney — Harmonic Motion Orchestra",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s6"
+        },
+        {
+          "id": 57,
+          "title": "Moments — Microevent Attention",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s57"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "chapter": 2,
+      "section": "Animals",
+      "title": "Visitors",
+      "scans": [
+        {
+          "id": "0054",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323560577/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Small patterned bodies gather along a rainbow. Several openings puncture the band.",
+      "interpretation": "Lift a speck off its band. Far away, a lit window on a bridge goes dark.",
+      "rationale": "The source of a city's light can appear long before the city itself.",
+      "viewer_test": "Remove two flecks. Exactly two windows should go dark in Span.",
+      "operators": [
+        {
+          "id": 62,
+          "title": "Colors — Chromatic Chapters",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s62"
+        },
+        {
+          "id": 74,
+          "title": "The Falls — A World Emerging From a Directory",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s74"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "chapter": 2,
+      "section": "Animals",
+      "title": "Blink",
+      "scans": [
+        {
+          "id": "0077",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324127046/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Pairs of eyes float just above a waterline. Seen from the side, an eye belongs to a fish.",
+      "interpretation": "Lower the water until the audience becomes a shoal. Only the fish looking straight at you can turn the page.",
+      "rationale": "The swimmer in Migration could have had witnesses all along.",
+      "viewer_test": "After two blinks, which pair will still be looking back?",
+      "operators": [
+        {
+          "id": 45,
+          "title": "Occlusion Compositing — Who Is In Front?",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s45"
+        },
+        {
+          "id": 48,
+          "title": "State Machines — Characters That Can Refuse",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s48"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "chapter": 2,
+      "section": "Animals",
+      "title": "Excavation",
+      "scans": [
+        {
+          "id": "0069",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323989484/in/album-72157627953793229"
+        },
+        {
+          "id": "0071",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324007350/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "An underground network of chambers has a counterpart suspended above the surface.",
+      "interpretation": "Trace a route below ground. The surviving tunnels harden into branches in the air.",
+      "rationale": "Hold the same junction still through the inversion. It could lead directly into a city plan.",
+      "viewer_test": "Can a finger find the same dead end after the ground falls away?",
+      "operators": [
+        {
+          "id": 43,
+          "title": "Collage Graph Rewriting — Identity Change Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s43"
+        },
+        {
+          "id": 73,
+          "title": "A Walk Through H — Narrated Passage Between Maps",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s73"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "chapter": 3,
+      "section": "Bipeds",
+      "title": "Procession",
+      "scans": [
+        {
+          "id": "0111",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323968250/in/album-72157627953793229"
+        },
+        {
+          "id": "0113",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324016722/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Objects on legs include points of light. On a dark river, a crowded boat passes beneath an arch.",
+      "interpretation": "A star walks on deck. Its reflection keeps walking after the boat stops. Under the last arch the light steps down to meet it.",
+      "rationale": "The quietest candidate. A single misplaced footfall carries the story.",
+      "viewer_test": "Mute the steps. Does the reflection still seem to arrive first?",
+      "operators": [
+        {
+          "id": 5,
+          "title": "Yuri Norstein — Atmospheric Multiplane Cinema",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s5"
+        },
+        {
+          "id": 56,
+          "title": "Symmetry — Imperfect Pairing",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s56"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "chapter": 3,
+      "section": "Bipeds",
+      "title": "Assembly",
+      "scans": [
+        {
+          "id": "0122",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324128294/in/album-72157627953793229"
+        },
+        {
+          "id": "0123",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324073948/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Legs support the boxes of a diagram. A similarly shaped network contains figures, marks and colors.",
+      "interpretation": "Move one box. All of its neighbors must walk until their lines are taut again. One walks out of the diagram.",
+      "rationale": "A relationship becomes a physical constraint. The page can be rearranged with one finger.",
+      "viewer_test": "Move the center twice. Which pair has been forced apart?",
+      "operators": [
+        {
+          "id": 8,
+          "title": "Ivan Sutherland — Constraint Sketchpad Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s8"
+        },
+        {
+          "id": 43,
+          "title": "Collage Graph Rewriting — Identity Change Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s43"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "chapter": 4,
+      "section": "Physics and chemistry",
+      "title": "Delay",
+      "scans": [
+        {
+          "id": "0148",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323559505/in/album-72157627953793229"
+        },
+        {
+          "id": "0149",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323561379/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Colored bands follow a tube around a dark swollen form. Another path runs into a body with visible layers.",
+      "interpretation": "Bend a path without moving the ends. Every extra length postpones the arrival of a note.",
+      "rationale": "A close-up of how the rainbow behaves. Use when the audience needs to hear distance.",
+      "viewer_test": "Can the shorter route be identified with eyes closed?",
+      "operators": [
+        {
+          "id": 6,
+          "title": "John Whitney — Harmonic Motion Orchestra",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s6"
+        },
+        {
+          "id": 8,
+          "title": "Ivan Sutherland — Constraint Sketchpad Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s8"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "chapter": 4,
+      "section": "Physics and chemistry",
+      "title": "Afterlight",
+      "scans": [
+        {
+          "id": "0139",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324029816/in/album-72157627953793229"
+        },
+        {
+          "id": "0147",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324094212/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Colored circles and beams sit against dark fields. Filaments cross between small bulbs.",
+      "interpretation": "Let a hand shade one disc. Each crossing remembers the darkness for one beat longer than the last.",
+      "rationale": "A passage from noon to night made entirely of delayed shadows.",
+      "viewer_test": "Does a viewer point to the last bulb before it goes out?",
+      "operators": [
+        {
+          "id": 45,
+          "title": "Occlusion Compositing — Who Is In Front?",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s45"
+        },
+        {
+          "id": 6,
+          "title": "John Whitney — Harmonic Motion Orchestra",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s6"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "chapter": 5,
+      "section": "Machines",
+      "title": "Queue",
+      "scans": [
+        {
+          "id": "0167",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323589459/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": 3,
+      "priority": 4,
+      "observed": "A long, winding line of tiny figures meets the mouth of a large apparatus.",
+      "interpretation": "At first the machine seems to issue people. Then the last person stops. The belt goes slack, the wheel stalls and the person at the mouth backs in.",
+      "rationale": "A line of walkers inherits the rhythm of Crossing. Only the last walker can tell us who drives whom.",
+      "viewer_test": "Hold the tail still, then release it. The interruption must travel against the direction of the feet.",
+      "operators": [
+        {
+          "id": 83,
+          "title": "Berlin: Symphony of a Great City — Civic Rhythm with Unequal Pulses",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s83"
+        },
+        {
+          "id": 48,
+          "title": "State Machines — Characters That Can Refuse",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s48"
+        },
+        {
+          "id": 43,
+          "title": "Collage Graph Rewriting — Identity Change Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s43"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "chapter": 5,
+      "section": "Machines",
+      "title": "Knot",
+      "scans": [
+        {
+          "id": "0005",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324069232/in/album-72157627953793229"
+        },
+        {
+          "id": "0180",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324053140/in/album-72157627953793229"
+        },
+        {
+          "id": "0181",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324059762/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": 4,
+      "priority": 3,
+      "observed": "A flying apparatus draws a rainbow. The band appears in an arc, a knot and a spiral. The title leaf already has a version of the machine.",
+      "interpretation": "The stopped conveyor rises like a ribbon. Pull one end. The knot tightens and steals a strip of color from the opposite edge of the book.",
+      "rationale": "This is the hinge of the series. A shape from the title leaf can transmit a pull to the last chapter.",
+      "viewer_test": "Can you tell which end is under tension before the city starts to move?",
+      "operators": [
+        {
+          "id": 8,
+          "title": "Ivan Sutherland — Constraint Sketchpad Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s8"
+        },
+        {
+          "id": 41,
+          "title": "Secondary Dynamics — Inertia and Restraint Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s41"
+        },
+        {
+          "id": 62,
+          "title": "Colors — Chromatic Chapters",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s62"
+        }
+      ],
+      "interactive_proof": "Folio.html#reel"
+    },
+    {
+      "id": "F13",
+      "chapter": 5,
+      "section": "Machines",
+      "title": "Printer",
+      "scans": [
+        {
+          "id": "0163",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323950700/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Large characters run around the top of a wheeled device.",
+      "interpretation": "Roll the apparatus backwards. The last two words peel off the ground. The first resists and rolls the cart back over its own sentence.",
+      "rationale": "A reversal that can teach the reader how to scrub the film.",
+      "viewer_test": "Can you make the wheel skip one word without losing the others?",
+      "operators": [
+        {
+          "id": 48,
+          "title": "State Machines — Characters That Can Refuse",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s48"
+        },
+        {
+          "id": 55,
+          "title": "Words — Polysemic Relay",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s55"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "chapter": 6,
+      "section": "The body",
+      "title": "Graft",
+      "scans": [
+        {
+          "id": "0197",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324005128/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Leaves and stems grow from human limbs.",
+      "interpretation": "Close a hand over a seed. Its roots share the creases of the palm. Open it to find a miniature orchard.",
+      "rationale": "Bring the scale of Migration down to one person. Plant and reader now share a gesture.",
+      "viewer_test": "Which crease will carry the first shoot?",
+      "operators": [
+        {
+          "id": 33,
+          "title": "Inverse Kinematics — Contact and Reach Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s33"
+        },
+        {
+          "id": 72,
+          "title": "The Alphabet — A Symbol System Acts on a Body",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s72"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "chapter": 6,
+      "section": "The body",
+      "title": "Dictation",
+      "scans": [
+        {
+          "id": "0220",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323980876/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "A seated writer faces a tall ruled sheet. A tube runs from an inkwell toward his arm.",
+      "interpretation": "A rocking chair pumps ink into the pen. A line that overshoots the page runs back under the runners and rocks the writer.",
+      "rationale": "A writer can become the first victim of his own sentence.",
+      "viewer_test": "Stop the pen. Can you see what starts the chair again?",
+      "operators": [
+        {
+          "id": 41,
+          "title": "Secondary Dynamics — Inertia and Restraint Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s41"
+        },
+        {
+          "id": 72,
+          "title": "The Alphabet — A Symbol System Acts on a Body",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s72"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "chapter": 7,
+      "section": "History",
+      "title": "Annexation",
+      "scans": [
+        {
+          "id": "0240",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323434411/in/album-72157627953793229"
+        },
+        {
+          "id": "0241",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324117134/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Several maps repeat a coastline. Red spreads across the territories. A broken circle appears at sea.",
+      "interpretation": "Erase one border. A line of red flecks swims offshore to draw it again. The bits that leave the land leave holes in the map.",
+      "rationale": "A map can redistribute the same material without claiming to translate an invented history.",
+      "viewer_test": "Can you predict which shore loses red when the circle closes?",
+      "operators": [
+        {
+          "id": 73,
+          "title": "A Walk Through H — Narrated Passage Between Maps",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s73"
+        },
+        {
+          "id": 62,
+          "title": "Colors — Chromatic Chapters",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s62"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "chapter": 7,
+      "section": "History",
+      "title": "Succession",
+      "scans": [
+        {
+          "id": "0236",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323581483/in/album-72157627953793229"
+        },
+        {
+          "id": "0238",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324097830/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Rows of heads in profile carry small blocks of writing below them.",
+      "interpretation": "A profile turns to face its neighbor. One inherited curl, scar or hat advances through the row. The final portrait has no face.",
+      "rationale": "The rhythm of a chart can suggest how a dynasty invents its likeness.",
+      "viewer_test": "Can you follow one feature across all four rows?",
+      "operators": [
+        {
+          "id": 74,
+          "title": "The Falls — A World Emerging From a Directory",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s74"
+        },
+        {
+          "id": 56,
+          "title": "Symmetry — Imperfect Pairing",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s56"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "chapter": 8,
+      "section": "Writing",
+      "title": "Crossing",
+      "scans": [
+        {
+          "id": "0275",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323597839/in/album-72157627953793229"
+        }
+      ],
+      "status": "Motion study",
+      "duration_s": 18,
+      "programme": 2,
+      "priority": 1,
+      "observed": "Three circular enlargements open strokes of writing. Calvino describes a road, a procession and a river of fish.",
+      "interpretation": "Move a lens along the cyan wake. A single red point rides above a vehicle, on a walker’s hat and in a fish’s eye. In the timed study it falls out of the lens.",
+      "rationale": "This is my first pick. The same gesture reads a line and moves the film. The drawing supplies three scales of life without a word of translation.",
+      "viewer_test": "Follow the red point at each handoff. Where will it land when the fish swims on?",
+      "operators": [
+        {
+          "id": 68,
+          "title": "Powers of Ten — Calibrated Scale Passage",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s68"
+        },
+        {
+          "id": 43,
+          "title": "Collage Graph Rewriting — Identity Change Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s43"
+        },
+        {
+          "id": 84,
+          "title": "Pickpocket — Object Transfer as Dramatic Grammar",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s84"
+        }
+      ],
+      "interactive_proof": "Folio.html#reader"
+    },
+    {
+      "id": "F19",
+      "chapter": 8,
+      "section": "Writing",
+      "title": "Suture",
+      "scans": [
+        {
+          "id": "0271",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323506919/in/album-72157627953793229"
+        },
+        {
+          "id": "0273",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324077464/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Loops of script stand clear of the sheet beside pins. A hand holds a small notebook with threaded strokes.",
+      "interpretation": "Pull a loose end. Letters stand up in sequence. Tug the final loop and the page stitches itself to the next one.",
+      "rationale": "An elegant way to turn a page. Keep it as a transition until the device can also undo a previous action.",
+      "viewer_test": "Can you pull one word free without releasing its neighbor?",
+      "operators": [
+        {
+          "id": 8,
+          "title": "Ivan Sutherland — Constraint Sketchpad Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s8"
+        },
+        {
+          "id": 107,
+          "title": "In Fragments — Material Ritual and Recorded Consequence",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s107"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "chapter": 8,
+      "section": "Writing",
+      "title": "Punctuation",
+      "scans": [
+        {
+          "id": "0264",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324114422/in/album-72157627953793229"
+        },
+        {
+          "id": "0265",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324064060/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Question marks, hooks, dots and paired strokes have mass, surface and color.",
+      "interpretation": "Tilt the line. Its punctuation rolls downhill. The only hook catches the full stop and holds the remaining sentence up.",
+      "rationale": "A set of marks supplies a small physical comedy.",
+      "viewer_test": "Which stroke should be moved to release the jam?",
+      "operators": [
+        {
+          "id": 41,
+          "title": "Secondary Dynamics — Inertia and Restraint Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s41"
+        },
+        {
+          "id": 72,
+          "title": "The Alphabet — A Symbol System Acts on a Body",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s72"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "chapter": 9,
+      "section": "Food and clothing",
+      "title": "Tablecloth",
+      "scans": [
+        {
+          "id": "0291",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323529687/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "A checked table is shown at several inclinations. A drawn figure sits near a surface with an opening.",
+      "interpretation": "Lift a corner of the cloth. The squares tilt like roofs and a diner falls through a square into the room below.",
+      "rationale": "The dining room can become the map of a building with one fold.",
+      "viewer_test": "Can a viewer choose the square that becomes the trapdoor?",
+      "operators": [
+        {
+          "id": 8,
+          "title": "Ivan Sutherland — Constraint Sketchpad Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s8"
+        },
+        {
+          "id": 45,
+          "title": "Occlusion Compositing — Who Is In Front?",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s45"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "chapter": 9,
+      "section": "Food and clothing",
+      "title": "Wardrobe",
+      "scans": [
+        {
+          "id": "0303",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323601401/in/album-72157627953793229"
+        },
+        {
+          "id": "0304",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324018874/in/album-72157627953793229"
+        },
+        {
+          "id": "0305",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324119920/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "The pages group gloves, coverings and odd implements in matching sets.",
+      "interpretation": "Try one glove. Its fingers lengthen to fit a tool, then leave the hand and finish the job alone.",
+      "rationale": "A comic interlude if the tools create a recognizable task.",
+      "viewer_test": "Which tool fits the next glove before its fingers move?",
+      "operators": [
+        {
+          "id": 33,
+          "title": "Inverse Kinematics — Contact and Reach Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s33"
+        },
+        {
+          "id": 48,
+          "title": "State Machines — Characters That Can Refuse",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s48"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "chapter": 10,
+      "section": "Games",
+      "title": "Deal",
+      "scans": [
+        {
+          "id": "0323",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323503991/in/album-72157627953793229"
+        },
+        {
+          "id": "0324",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324004668/in/album-72157627953793229"
+        },
+        {
+          "id": "0325",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323978156/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Three sets of cards repeat arrangements in different colors. The lower rows accumulate marks.",
+      "interpretation": "Play a fourth card into the empty place. The table begins to deal the players. One of the four suits is missing a hand.",
+      "rationale": "An unusually good candidate for a playable second volume. Let the viewer learn one local rule and break it.",
+      "viewer_test": "Can a stranger choose the next card after seeing two suits?",
+      "operators": [
+        {
+          "id": 74,
+          "title": "The Falls — A World Emerging From a Directory",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s74"
+        },
+        {
+          "id": 48,
+          "title": "State Machines — Characters That Can Refuse",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s48"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "chapter": 10,
+      "section": "Games",
+      "title": "Orbit",
+      "scans": [
+        {
+          "id": "0331",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323568679/in/album-72157627953793229"
+        },
+        {
+          "id": "0333",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6324047684/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Dotted trajectories wind through performers, implements and rings.",
+      "interpretation": "Return a ball along one dotted route. Everyone the arc touched now has to repeat its curve with their body.",
+      "rationale": "A drawing of a path can become a score for a whole crowd.",
+      "viewer_test": "If the ball vanishes, can the last performer complete the arc?",
+      "operators": [
+        {
+          "id": 64,
+          "title": "Parabolas (etc.) — Curves With Different Causes",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s64"
+        },
+        {
+          "id": 33,
+          "title": "Inverse Kinematics — Contact and Reach Swarm",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s33"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "chapter": 11,
+      "section": "Architecture",
+      "title": "Span",
+      "scans": [
+        {
+          "id": "0341",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323441205/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": 5,
+      "priority": 2,
+      "observed": "The same curved settlement spans the water three times. Its body changes from dark to colored to luminous.",
+      "interpretation": "The missing band in Knot turns up here as a street. Draw it tight. The bridge bows and the houses go dark one after another. Ease your grip to restore them.",
+      "rationale": "The strongest large scene. A tiny action on an early page has consequences for an entire population.",
+      "viewer_test": "Can the reader point to the block that will lose power before pulling the ribbon?",
+      "operators": [
+        {
+          "id": 114,
+          "title": "Niu Lai — Architectural Naïvism",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s114"
+        },
+        {
+          "id": 62,
+          "title": "Colors — Chromatic Chapters",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s62"
+        },
+        {
+          "id": 98,
+          "title": "One Millionth Tower — Consequential Participatory Place",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s98"
+        }
+      ],
+      "interactive_proof": "Folio.html#reel"
+    },
+    {
+      "id": "F26",
+      "chapter": 11,
+      "section": "Architecture",
+      "title": "Plan",
+      "scans": [
+        {
+          "id": "0352",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323563249/in/album-72157627953793229"
+        },
+        {
+          "id": "0353",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323952526/in/album-72157627953793229"
+        },
+        {
+          "id": "0362",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323493875/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Plans and overhead views show passages, geometric islands, partitions and planted courts.",
+      "interpretation": "Follow a corridor into a courtyard. Look down. Each paving stone has the shape of the plan you started from.",
+      "rationale": "A natural home for a longer exploration when one minute becomes too short.",
+      "viewer_test": "Without a map inset, can you find the entrance a second time?",
+      "operators": [
+        {
+          "id": 68,
+          "title": "Powers of Ten — Calibrated Scale Passage",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s68"
+        },
+        {
+          "id": 73,
+          "title": "A Walk Through H — Narrated Passage Between Maps",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s73"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "chapter": 11,
+      "section": "Architecture",
+      "title": "Estuary",
+      "scans": [
+        {
+          "id": "0365",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323427807/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": null,
+      "priority": null,
+      "observed": "Block-like buildings stand in a shallow bay. Tapered lanes reach from them toward the foreground.",
+      "interpretation": "With the tide out, the city reads like a line of type. The tide takes the buildings away one by one and leaves the spaces.",
+      "rationale": "A possible ending if Dust explains too much.",
+      "viewer_test": "Does one interval stay legible after its two buildings drift off?",
+      "operators": [
+        {
+          "id": 7,
+          "title": "Peter Foldès — Drawn Metamorphosis",
+          "url": "https://hartswf0.github.io/bolas/paeleo/scion/operator.html#s7"
+        },
+        {
+          "id": 67,
+          "title": "(nostalgia) — Anticipated Image, Vanishing Evidence",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s67"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "chapter": null,
+      "section": "End leaf",
+      "title": "Dust",
+      "scans": [
+        {
+          "id": "0369",
+          "url": "https://www.flickr.com/photos/nerdcoreblog/6323578581/in/album-72157627953793229"
+        }
+      ],
+      "status": "Proposal",
+      "duration_s": null,
+      "programme": 6,
+      "priority": 5,
+      "observed": "The lower edge of the written sheet curls up. Bones of a hand and small fragments lie underneath.",
+      "interpretation": "The lights that went out in Span sift below the sheet as colored dust. Tilt it. One red particle rolls into a hole on the first page. The soil stirs. Black.",
+      "rationale": "Make the final gesture a reason to start again. Hold the empty ground long enough to remember the first tree.",
+      "viewer_test": "With the opening hidden, can the viewer point to the spot where the next tree belongs?",
+      "operators": [
+        {
+          "id": 67,
+          "title": "(nostalgia) — Anticipated Image, Vanishing Evidence",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s67"
+        },
+        {
+          "id": 78,
+          "title": "Samsara — Material Cycles and Changed Returns",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s78"
+        },
+        {
+          "id": 74,
+          "title": "The Falls — A World Emerging From a Directory",
+          "url": "https://hartswf0.github.io/bolas/paeleo/allways/operator.html#s74"
+        }
+      ]
+    }
+  ],
+  "interaction": {
+    "Knot + Span": "Pull the rainbow to the right, or use the range control. The 11 houses darken in order. Release the tension to restore them. The mechanism is a new interpretation.",
+    "Crossing": "Use touch or arrow keys to move between the three locations on the line. Play the timed movie to follow the final drop."
+  },
+  "timeline_s": {
+    "Migration": [
+      0,
+      42
+    ],
+    "Crossing": [
+      42,
+      60
+    ]
+  }
+}
