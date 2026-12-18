@@ -2,13 +2,45 @@
 // Other browsers keep the next two fragments warm and fetch the requested
 // fragment first on a seek. The files stay on the same origin as the player.
 'use strict';
+// The opening and Reply share a decoder configuration. Advance the second
+// reel's media clock by five segments, leaving its standalone files intact.
+function advanceReel(bytes,lead){
+ const view=new DataView(bytes);
+ function atoms(start,end,scale=0){
+   for(let p=start;p+8<=end;){
+     const size=view.getUint32(p), type=view.getUint32(p+4);
+     if(size<8||p+size>end)throw Error('Invalid fragment');
+     switch(type){
+       case 0x6d6f6f66: case 0x74726166: atoms(p+8,p+size);break; // moof, traf
+       case 0x6d666864: view.setUint32(p+12,view.getUint32(p+12)+lead);break; // mfhd
+       case 0x74666864: scale=view.getUint32(p+12)===1?12288:48000;break; // tfhd
+       case 0x73696478: case 0x74666474: { // sidx, tfdt
+         const index=type===0x73696478;
+         const delta=lead*8*(index?view.getUint32(p+16):scale);
+         const off=p+(index?20:12)+(view.getUint8(p+8)?4:0);
+         view.setUint32(off,view.getUint32(off)+delta); break;
+       }
+     }
+     p+=size;
+   }
+ }
+ atoms(0,bytes.byteLength);
+ return bytes;
+}
+
 function mountReel(video,reel,start,onError,onWait,onReady){
   let dead=false,media=null,objectUrl=null,buffer=null,inFlight=null,read=false;
   let fallback=false,attemptedNative=false,newStart=start;
   const events=new AbortController(), pieces=new Map();
   const n=Math.ceil(reel.seconds/8);
   const mp4='video/mp4; codecs="avc1.'+reel.avc+', mp4a.40.2"';
-  const address=i=>reel.dir+'/'+(i<0?'init.mp4':String(i).padStart(2,'0')+'.m4s');
+  const follows=i=>reel.lead&&i>=reel.lead;
+  function address(i){
+    const folder=follows(i)?'film':reel.dir;
+    const number=follows(i)?i-reel.lead:i;
+    return folder+'/'+(i<0?'init.mp4':String(number).padStart(2,'0')+'.m4s');
+  }
+  const Source=window.MediaSource||window.ManagedMediaSource;
   const watch=(node,event,fn)=>node.addEventListener(event,fn,{signal:events.signal});
   function source(url){
     video.src=url;
@@ -32,6 +64,7 @@ function mountReel(video,reel,start,onError,onWait,onReady){
         if(!response.ok)throw Error('Media '+response.status);
         const bytes=await response.arrayBuffer();
         if(bytes.byteLength<128)throw Error('Incomplete media');
+        if(follows(i))advanceReel(bytes,reel.lead);
         if(!signal.aborted)pieces.set(i,bytes);
         return bytes;
       }catch(err){
@@ -61,10 +94,11 @@ function mountReel(video,reel,start,onError,onWait,onReady){
     }catch(e){if(!dead)onError()}
   }
   function supported(){
-    return window.MediaSource && MediaSource.isTypeSupported(mp4);
+    return Source && Source.isTypeSupported(mp4);
   }
   function stream(){
-    const ms=media=new MediaSource();
+    const ms=media=new Source();
+    if(Source===window.ManagedMediaSource)video.disableRemotePlayback=true;
     watch(ms,'sourceopen',async()=>{
       if(media!==ms||fallback||dead||buffer)return;
       const added=new Set();
@@ -126,6 +160,7 @@ function mountReel(video,reel,start,onError,onWait,onReady){
       }
       try{
         buffer=media.addSourceBuffer(mp4);
+        watch(media,'startstreaming',pump);
         watch(video,'seeking',pump);watch(video,'timeupdate',pump);
         watch(video,'waiting',pump);
         await load(-1);
@@ -145,12 +180,12 @@ function mountReel(video,reel,start,onError,onWait,onReady){
     else combine();
   });
   if(!reel.dir)source(reel.file);
-  else if(video.canPlayType('application/vnd.apple.mpegurl')){
+  else if(!reel.lead&&video.canPlayType('application/vnd.apple.mpegurl')){
     attemptedNative=true;source(reel.dir+'/stream.m3u8');
   }else if(supported())stream();
   else combine();
   return ()=>{
-    dead=true;events.abort();video.pause();
+    dead=true;events.abort();video.pause();video.disableRemotePlayback=false;
     release();pieces.clear();video.removeAttribute('src');video.load();
   };
 }

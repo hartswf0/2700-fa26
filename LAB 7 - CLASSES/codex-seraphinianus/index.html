@@ -5,43 +5,41 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#13110e">
 <title>Codex Seraphinianus · Reply, after Luigi Serafini</title>
-<meta name="description" content="Why does that look like the bird’s name? A film after Luigi Serafini’s imaginary encyclopedia, from Watson Hartsoe’s World Text research.">
+<meta name="description" content="Luigi Serafini opens his Codex Seraphinianus. Three pages lead into Reply, an animated fable from Watson Hartsoe’s World Text research.">
 <meta property="og:title" content="Codex Seraphinianus · Reply">
-<meta property="og:description" content="Why does that look like the bird’s name? A film after Luigi Serafini’s imaginary encyclopedia, from Watson Hartsoe’s World Text research.">
-<meta property="og:image" content="https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/codex-seraphinianus/city.jpg">
+<meta property="og:description" content="Luigi Serafini opens his Codex Seraphinianus. Three pages lead into Reply, an animated fable from Watson Hartsoe’s World Text research.">
+<meta property="og:image" content="https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/codex-seraphinianus/desk.jpg">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="cinema.css?world=2">
-<script defer src="reels.js"></script>
+<link rel="stylesheet" href="cinema.css?book=4">
+<script defer src="reels.js?book=4"></script>
 <script defer src="bench.js"></script>
-<script defer src="cinema.js?world=2"></script>
+<script defer src="cinema.js?book=4"></script>
 </head>
 <body data-format="segments">
 <main>
 <section class="page centered" id="title" aria-labelledby="book-title">
   <div class="cover">
     <h1 id="book-title">Codex <span>Seraphinianus</span></h1>
-    <p class="author">Written and illustrated by Luigi Serafini</p>
-    <figure class="specimen">
-      <img class="bird" src="courier.webp" width="1020" height="536" alt="A red and gold bird drawn for Reply" fetchpriority="high">
-      <img class="ink" src="inscription.webp" width="620" height="124" alt="A short line of invented handwriting directly below its feet">
-    </figure>
+    <p class="author">Written and illustrated by Luigi Serafini · 1981</p>
+    <button class="portrait" data-film="screen" aria-label="Play the film, beginning in Serafini’s studio">
+      <img src="desk.jpg" width="1080" height="608" alt="Luigi Serafini opens the Codex under a lamp in his Rome studio" fetchpriority="high">
+    </button>
     <div class="intro">
-      <p class="invitation">Why does that look like the bird’s name?</p>
-      <p>Serafini invented a script with no words to translate. Yet in his 1981 book you recognize captions, diagrams, a whole encyclopedia. Someone, it seems, has been taking notes in a world that doesn’t exist.</p>
-      <p>Watson Hartsoe’s <button class="intext" data-panel="worldtext">World Text</button> research asks what happens when we build a world that has to obey the rules we read into a picture.</p>
-      <p>In Chapter XI, Serafini draws a city on a rainbow. In our film <i>Reply</i>, this bird needs the blue for her nest.</p>
+      <p class="invitation">How do you know it’s an encyclopedia<br class="break"> if you can’t read a word?</p>
+      <p>Serafini gave his script no fixed meaning. Yet you can pick out a caption. You can even follow his instructions for tying a rainbow in a bow.</p>
+      <p>On page 327, a rainbow holds up a city. In <i>Reply</i>, a <button class="intext" data-panel="worldtext">World Text</button> film by Watson Hartsoe, a bird needs that blue for her nest.</p>
     </div>
-    <button class="begin" id="begin" data-film="reply"><span class="ring" aria-hidden="true"></span><span class="small">Begin</span></button>
+    <button class="begin" id="begin" data-film="screen"><span class="ring" aria-hidden="true"></span><span class="small">Play Reply</span></button>
   </div>
-  <footer><span class="small">Reply &nbsp;·&nbsp; 3:14<span class="long"> &nbsp;·&nbsp; Stereo</span></span>
+  <footer><span class="small">3:54<span class="long"> &nbsp;·&nbsp; Stereo</span></span>
     <button class="small" data-panel="contents">Contents</button></footer>
 </section>
 <section id="stage" aria-label="Screening" hidden>
   <video id="movie" playsinline preload="none" tabindex="0" controls></video>
   <div id="transport">
     <button data-panel="title" class="small" aria-label="Return to titles">Titles</button>
-    <span id="now"></span>
+    <div id="where"><span id="now"></span><button id="skip" class="small" hidden>Skip intro</button></div>
     <button class="small" data-panel="contents">Contents</button>
   </div>
   <div id="notice" role="status" hidden><p></p><button id="resume" hidden>Play</button></div>
@@ -62,10 +60,11 @@
     <header><h2>Contents</h2><button class="small" data-back>Close</button></header>
     <div class="cols">
       <div><h3>The film</h3>
-        <button class="line" data-film="preface"><span>The Bird’s Name <i>Prologue</i></span><small>0:24</small></button>
-        <button class="line" data-film="reply"><span>Reply</span><small>3:14</small></button>
+        <button class="line" data-film="screen"><span>Reply <i>With Serafini in Rome</i></span><small>3:54</small></button>
+        <button class="line" data-film="reply"><span>Reply <i>Animation only</i></span><small>3:14</small></button>
         <button class="line" data-film="making"><span>The Third Letter <i>Making of</i></span><small>1:48</small></button>
-        <h3>Two earlier studies</h3>
+        <h3>Studies</h3>
+        <button class="line" data-film="preface"><span>The Bird’s Name <i>World Text</i></span><small>0:24</small></button>
         <button class="line" data-film="crossing"><span>Crossing</span><small>0:18</small></button>
         <button class="line" data-film="knot"><span>Knot + Span <i>Silent</i></span><small>0:10</small></button>
       </div>
@@ -78,7 +77,7 @@
         <button class="line" data-panel="sound">Mix the soundtrack</button>
       </div>
     </div>
-    <p class="context">The two studies ask what can live inside a line of ink. <i>Reply</i> asks what happens when the line breaks.</p>
+    <p class="context">At his desk in Rome, Luigi Serafini opens the book. Follow the ink through three chapters to the city on a rainbow. <i>Reply</i> begins there.</p>
     <nav class="small"><button data-panel="title">Title page</button><a href="https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/cyberiad/">The Cyberiad</a><a href="https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/">Lab 7</a></nav>
     <p class="keys small">Space &nbsp; play or pause &nbsp; · &nbsp; F &nbsp; full screen &nbsp; · &nbsp; C &nbsp; contents &nbsp; · &nbsp; Arrows &nbsp; seek</p>
   </div>
@@ -102,7 +101,7 @@
       <p>One reader sees the name of a bird. Another sees a description of its call. Before they can disagree about what the marks say, they’ve already agreed that the marks are a caption.</p>
       <p>Luigi Serafini <a href="https://www.wired.com/2013/10/codex-seraphinianus-interview/">wanted to give adults a childhood experience</a>. Think of turning the pages of a book before you could read. You knew the grown-ups had access to something in there.</p>
       <p>In the <i>Codex Seraphinianus</i>, even the grown-ups are guessing. Serafini invented the script and gave it no fixed verbal meaning. A row of specimens suggests a family. A detail enlarged in a circle suggests someone put it under a lens. Repeat those arrangements over hundreds of pages and a place nobody has visited acquires the authority of an encyclopedia.</p>
-      <p class="fine">We drew the bird, spool and writing with the same code we used for <i>Reply</i>. <button data-film="preface">Watch the 24-second prologue</button> or <button data-panel="book">see Serafini’s three drawings</button>.</p>
+      <p class="fine">We drew the bird, spool and writing with the same code we used for <i>Reply</i>. <button data-film="preface">Watch <i>The Bird’s Name</i></button> or <button data-panel="book">see Serafini’s three drawings</button>.</p>
       <h3>What can a line carry?</h3>
       <p>Watson Hartsoe’s <a href="https://hartswf0.github.io/in-other-worlds/worldtext.html">World Text research</a> asks how we build from what we read. A passage in a book can become a prompt for an image. The image can raise a question the book leaves open. Write one answer into the animation code and it sets the terms for every scene that follows.</p>
       <p>In Chapter VIII, Serafini magnifies a stroke of handwriting. Fish swim inside it. In Chapter XI, a rainbow carries a city. We read the two drawings together. If a line can carry fish and a rainbow can carry houses, could a letter carry a street?</p>
@@ -119,22 +118,28 @@
 <section class="page" id="book" hidden>
   <div class="sheet">
     <header><h2>Three drawings by Serafini</h2><button class="small" data-panel="contents">Contents</button></header>
-    <p class="deck">Serafini drew the machine, the river of writing and the city. We invented the post office, the theft and the rule that a bridge needs a reply. Select a frame to watch its scene.</p>
+    <p class="deck">Look at Serafini’s page, then play the scene we drew from it. The post office, the theft and the rule that a bridge needs a reply are inventions of the film.</p>
     <div class="sources">
       <article>
-        <button class="frame" data-film="reply" data-at="54" aria-label="Play the flying machine scene"><img src="machine.jpg" alt="Seven bands of color behind a red sail" loading="lazy"><small>0:54</small></button>
-        <div><h3>V · Machines · pp. 166–167</h3><p>Does the flying machine make the rainbow, or does the rainbow keep it aloft? Our ferryman rows out of it.</p><a href="https://www.flickr.com/photos/nerdcoreblog/6324053140/in/album-72157627953793229">View the drawing</a> · <a href="https://www.flickr.com/photos/nerdcoreblog/6324059762/in/album-72157627953793229">Detail</a></div>
+        <div class="pairing">
+          <button class="frame" data-film="screen" data-at="24.75" aria-label="See Serafini’s page in the introduction · The machine and the rainbow"><img src="leaf-machine.webp" alt="The machine and the rainbow" loading="lazy" width="360" height="480"><small>Book</small></button>
+          <button class="frame" data-film="reply" data-at="54" aria-label="Play the flying machine scene"><img src="machine.jpg" alt="Seven bands of color behind a red sail" loading="lazy"><small>0:54</small></button></div>
+        <div><h3>V · Machines · pp. 166–167</h3><p>Does the flying machine make the rainbow, or does the rainbow keep it aloft? Our ferryman rows out of it.</p><a href="https://www.flickr.com/photos/nerdcoreblog/6324053140/in/album-72157627953793229">View the drawing</a> · <a href="https://www.flickr.com/photos/nerdcoreblog/6324059762/in/album-72157627953793229">Knots</a></div>
       </article>
       <article>
-        <button class="frame" data-film="reply" data-at="59" aria-label="Play the passage from water to writing"><img src="script.jpg" alt="A boat leaves lines of handwriting in the sky" loading="lazy"><small>0:59</small></button>
+        <div class="pairing">
+          <button class="frame" data-film="screen" data-at="19.5" aria-label="See Serafini’s page in the introduction · Writing under a lens"><img src="leaf-script.webp" alt="Writing under a lens" loading="lazy" width="360" height="480"><small>Book</small></button>
+          <button class="frame" data-film="reply" data-at="59" aria-label="Play the passage from water to writing"><img src="script.jpg" alt="A boat leaves lines of handwriting in the sky" loading="lazy"><small>0:59</small></button></div>
         <div><h3>VIII · Writing · p. 261</h3><p>Under a lens, a stroke of writing holds a river full of fish. We ran the idea backwards. A busy waterway becomes two lines of script.</p><a href="https://www.flickr.com/photos/nerdcoreblog/6323597839/in/album-72157627953793229">View the drawing</a></div>
       </article>
       <article>
-        <button class="frame" data-film="reply" data-at="137" aria-label="Play the city on a rainbow"><img src="city.jpg" alt="A town on a rainbow spans the gorge" loading="lazy"><small>2:17</small></button>
+        <div class="pairing">
+          <button class="frame" data-film="screen" data-at="29.25" aria-label="See Serafini’s page in the introduction · A city by day and by night"><img src="leaf-city.webp" alt="A city by day and by night" loading="lazy" width="360" height="480"><small>Book</small></button>
+          <button class="frame" data-film="reply" data-at="137" aria-label="Play the city on a rainbow"><img src="city.jpg" alt="A town on a rainbow spans the gorge" loading="lazy"><small>2:17</small></button></div>
         <div><h3>XI · Architecture · p. 327</h3><p>A city rests on a rainbow that turns to light at night. In <i>Reply</i> the houses can stand only when the red and blue threads meet.</p><a href="https://www.flickr.com/photos/nerdcoreblog/6323441205/in/album-72157627953793229">View the drawing</a></div>
       </article>
     </div>
-    <p class="fine">The headings describe the pictures in English. Page references follow the 2007 RCS Libri edition. <button data-panel="credits" class="text-link">Credits &amp; sources</button></p>
+    <p class="fine">Page images via Rene Walter. The headings describe the pictures in English. Page references follow the 2007 RCS Libri edition. <button data-panel="credits" class="text-link">Credits &amp; sources</button></p>
   </div>
 </section>
 <section class="page" id="credits" hidden>
@@ -143,14 +148,17 @@
     <h3>The book</h3>
     <p><i>Codex Seraphinianus</i>, written and illustrated by Luigi Serafini. <a href="https://artsandculture.google.com/asset/the-codex-seraphinianus-by-luigi-serafini-franco-maria-ricci-editore/rAGz0zGOAMXI9w">Franco Maria Ricci</a> published it in two volumes in 1981.</p>
     <p>The central drawing is the city on a rainbow in Chapter XI, Architecture, p. 327. The other two are the flying machine on pp. 166–167 and the magnified writing on p. 261. These are our descriptions of Serafini’s pictures. <i>Reply</i> is an original fable.</p>
+    <h3>The first forty seconds</h3>
+    <p><button class="intext" data-film="screen">Serafini in Rome</button> draws on two moments in Chris Livesay’s <a href="https://www.cbsnews.com/video/the-wonderfully-weird-world-of-artist-luigi-serafini/">interview for <i>CBS Sunday Morning</i></a>, broadcast June 1, 2025. The cover image, the artist’s voice and the footage at his desk come from that report. We edited the conversation for length and added captions, page sounds and music.</p>
+    <p>The drawings are by Luigi Serafini. Page images come from <a href="https://www.flickr.com/photos/nerdcoreblog/albums/72157627953793229">Rene Walter’s album</a>. Follow the <button class="intext" data-panel="book">three pages into the film</button>. The English questions are our reading of the illustrations. Serafini’s script has no fixed translation.</p>
     <h3>The film</h3>
     <p>Concept and direction by Watson Hartsoe. Animation, editing and original score by OpenAI Codex. Four backgrounds generated with OpenAI. The figures, machinery and handwriting are drawn in code at 24 frames per second.</p>
-    <p><i>The Bird’s Name</i> is a 24-second introduction to <i>Reply</i>. On this site you can play the two separately. All scene links and workshop timings start at the first frame of <i>Reply</i>.</p>
+    <p>The <button class="intext" data-film="screen">full screening</button> runs 3:54. Scene links and workshop timings start with the <button class="intext" data-film="reply">animation</button> at 0:40. <i>The Bird’s Name</i> is a separate 24-second study.</p>
     <p><i>Reply</i> is the first film in <i>Estuary</i>, from <a href="https://hartswf0.github.io/bolas/paeleo/">PAELEO Studio</a> and <a href="https://hartswf0.github.io/bolas/">Bolas Crash Lab</a>. In <i>The Third Letter</i>, a change to a single wing makes a failed delivery legible.</p>
     <h3>World Text</h3>
-    <p>The opening experiment uses the film’s own bird, spool and script. In a <a href="https://www.wired.com/2013/10/codex-seraphinianus-interview/">2013 interview with <i>WIRED</i></a>, Serafini describes the feeling of looking through books before learning to read. In <a href="https://hartswf0.github.io/in-other-worlds/worldtext.html#carry-across"><i>In Other Worlds</i></a>, Watson Hartsoe asks what a description can do when it becomes a rule. <button class="intext" data-panel="worldtext">Try the caption experiment</button>.</p>
+    <p>The caption experiment uses the film’s own bird, spool and script. In a <a href="https://www.wired.com/2013/10/codex-seraphinianus-interview/">2013 interview with <i>WIRED</i></a>, Serafini describes the feeling of looking through books before learning to read. In <a href="https://hartswf0.github.io/in-other-worlds/worldtext.html#carry-across"><i>In Other Worlds</i></a>, Watson Hartsoe asks what a description can do when it becomes a rule. <button class="intext" data-panel="worldtext">Try the caption experiment</button>.</p>
     <h3>Further reading</h3>
-    <p>Page numbers follow the 2007 RCS Libri edition cited in <a href="https://dash.harvard.edu/server/api/core/bitstreams/802e96e9-f317-4ebb-b59d-9effb4fe58aa/content#page=92">Noah Selsby’s study</a>. His note 23 takes up <a href="https://weirditaly.com/2016/04/30/codex-seraphinianus-surreal-encyclopedia-luigi-serafini/">Italo Calvino’s reading</a> of the flying machine. <a href="https://www.flickr.com/photos/nerdcoreblog/albums/72157627953793229">Rene Walter’s photographs</a> supplied our visual references. The numbers in the <a href="Folio.json" download>Folio index</a> identify those photographs.</p>
+    <p>Page numbers follow the 2007 RCS Libri edition cited in <a href="https://dash.harvard.edu/server/api/core/bitstreams/802e96e9-f317-4ebb-b59d-9effb4fe58aa/content#page=92">Noah Selsby’s study</a>. His note 23 takes up <a href="https://weirditaly.com/2016/04/30/codex-seraphinianus-surreal-encyclopedia-luigi-serafini/">Italo Calvino’s reading</a> of the flying machine. The <a href="Folio.json" download>Folio index</a> uses the image numbers in Walter’s album.</p>
     <p>In <a href="https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/cyberiad/"><i>The Cyberiad</i></a>, the order of Stanisław Lem’s stories gives the films their order. Here a single line of color takes us from one chapter to the next.</p>
     <nav class="small"><button data-film="reply">Play Reply</button><button data-film="making">Making of</button><button data-panel="book">The drawings</button></nav>
   </div>
@@ -186,6 +194,6 @@
   </div>
 </section>
 </main>
-<noscript>Enable JavaScript for the screening. The film is also available as <a href="film/stream.m3u8">a video playlist</a>.</noscript>
+<noscript>Enable JavaScript for the screening. Watch <a href="open/stream.m3u8">the opening</a> and <a href="film/stream.m3u8">the animation</a>.</noscript>
 </body>
 </html>

@@ -25,9 +25,9 @@ h1{text-transform:uppercase;font-size:clamp(46px,min(7vw,8.5vh),112px);letter-sp
 .intro{max-width:31.2em;font-size:clamp(18px,2.3vh,22px);line-height:1.38;margin:clamp(10px,1.85vh,24px) auto clamp(19px,2.9vh,36px);text-wrap:balance}
 .intro p+p{margin-top:.66em}
 .invitation{font-size:1.26em;font-style:italic;line-height:1.16}
-.specimen{width:clamp(133px,18.5vh,215px);margin:clamp(12px,2vh,33px) auto 0}
-.specimen .bird{width:114%;margin:-2% 0 -3% -3%}
-.specimen .ink{width:68%;margin:0 auto}
+
+
+
 .intext{display:inline;min-height:auto;text-decoration:underline;text-decoration-color:#938771;text-decoration-thickness:1px;text-underline-offset:.17em;font-style:italic}
 .intext:hover{text-decoration-color:currentColor}
 #coda{font-size:clamp(18px,2vw,21px)}
@@ -144,7 +144,7 @@ summary{cursor:pointer;color:var(--dim)}
   .intro{font-size:clamp(17px,min(4.77vw,2.35vh),20px);line-height:1.36;max-width:min(97%,25em);margin:clamp(10px,1.75vh,20px) auto clamp(17px,2.35vh,25px)}
   .intro p+p{margin-top:.61em}
   .invitation{font-size:1.16em}
-  .specimen{width:clamp(110px,15.8vh,173px);margin-top:clamp(10px,1.85vh,19px)}
+  
   .ring{width:clamp(52px,7.4vh,66px)}.ring:before{border-width:10px 0 10px 16px;margin-left:5px}
   .world article h3{font-size:1.27em}.world .experiment{margin-bottom:18px}
   .long,.keys{display:none}
@@ -173,20 +173,20 @@ summary{cursor:pointer;color:var(--dim)}
   h1{font-size:min(6.25vw,8.65vh);letter-spacing:.022em}
   .intro{max-width:36em;margin:11px auto 20px;line-height:1.34}
   .intro p+p{margin-top:.55em}
-  .specimen{width:136px;margin-top:12px}
+  
   #title .begin{gap:5px}footer{margin-top:6px}
 }
 @media(max-height:714px) and (orientation:portrait){
   #title{padding-block:max(8px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-bottom))}
   .intro{font-size:16px;line-height:1.28;margin:9px auto 13px;max-width:100%}
   .intro p+p{margin-top:.5em}
-  .invitation{font-size:1.1em}.specimen{width:103px;margin-top:8px}
+  .invitation{font-size:1.1em}
   #title .begin{gap:5px}.ring{width:48px}footer{margin-top:2px}
 }
 @media(max-height:590px) and (orientation:landscape){
   #title{padding-block:10px 5px}
   #title .cover{padding:0}
-  .specimen{width:min(23vh,121px);margin-top:9px}
+  
   h1{font-size:min(6.8vw,10.6vh);line-height:1}h1 span{display:inline}
   .author{font-size:clamp(15px,4.5vh,20px);margin-top:5px}
   .intro{font-size:clamp(15px,3.7vh,18px);margin:9px auto;line-height:1.28;max-width:min(43em,91vw)}
@@ -200,11 +200,50 @@ summary{cursor:pointer;color:var(--dim)}
   .cover .author{font-size:clamp(15px,2.1vw,18px)}
   #title .intro{grid-area:1/2/5/3;max-width:100%;align-self:center;margin:0;text-align:left;text-wrap:pretty}
   #title .intro .invitation{font-size:1.18em}
-  .specimen{width:clamp(95px,30vh,154px);margin-block:8px 11px}
+  
   .cover .begin{justify-self:center;flex-direction:row;gap:10px}
   footer{margin-top:3px}
 }
 @media(prefers-reduced-motion:no-preference){
   .page:not([hidden]){animation:in .29s ease-out}
   @keyframes in{from{opacity:0}to{opacity:1}}
+}
+
+/* Serafini's studio */
+.portrait{display:block;width:min(100%,52vh,610px);margin:clamp(12px,2.2vh,26px) auto 0}
+.portrait:hover img{outline:1px solid var(--dim);outline-offset:4px}
+#title .begin{flex-direction:row;gap:14px;justify-content:center}
+#title .ring{width:clamp(43px,5.8vh,58px);height:auto}
+#title .ring:before{border-width:9px 0 9px 15px;margin-left:4px}
+#title .intro{max-width:min(100%,30.5em)}
+#title .intro p+p{margin-top:.57em}
+#where{text-align:center}
+#where button{font-size:11px;letter-spacing:.12em;text-align:center}
+#transport #where button{justify-self:center}
+.pairing{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.pairing .frame img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.pairing .frame small{font-size:11px;bottom:0}
+.sources article{grid-template-columns:45% 1fr}
+@media(max-width:700px){
+ .portrait{width:min(97%,46vh,435px);margin-top:14px}
+ #title .intro{max-width:min(97%,26em)}
+ .break{display:none}
+ .sources article{grid-template-columns:1fr}
+ .pairing{max-width:465px;margin:auto}
+}
+@media(max-height:815px){
+ .portrait{width:min(98%,44vh)}
+ #title .intro{font-size:clamp(16px,2.34vh,19px);line-height:1.32;margin-block:1.7vh}
+}
+@media(max-height:642px){
+ .portrait{width:min(96%,40vh)}
+ #title .intro{font-size:16px;line-height:1.23}
+}
+@media(max-height:565px) and (orientation:landscape){
+ #title .cover{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto auto auto auto;column-gap:4%;align-items:center}
+ #title .intro{grid-area:1/2/5/3;max-width:100%;align-self:center;margin:0;text-align:left;text-wrap:pretty;font-size:clamp(15px,2.43vw,18px)}
+ .cover h1{font-size:min(4vw,8.5vh);text-wrap:wrap}.cover h1 span{display:block}
+ .cover .author{font-size:clamp(14px,2.18vw,17px)}
+ .portrait{width:min(100%,61vh);margin-block:8px}
+ .break{display:none}
 }

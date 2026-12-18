@@ -1,6 +1,7 @@
 'use strict';
 const direct=document.body.dataset.format==='mp4';
 const reels={
+ screen:{name:'Reply',seconds:234,dir:direct?null:'open',avc:'64001f',file:'screen.mp4',lead:5,next:'making',end:'The making of Reply · 1:48'},
  preface:{name:"The Bird’s Name",seconds:24,file:"preface.mp4",next:"reply",end:"Play Reply · 3:14"},
  reply:{name:'Reply',seconds:194,dir:direct?null:'film',avc:'64001f',file:'reply.mp4',next:'making',end:'The making of Reply · 1:48'},
  making:{name:'The Third Letter',seconds:108,dir:direct?null:'making',avc:'640020',file:'letter.mp4',next:'crossing',end:'Crossing · 0:18'},
@@ -77,7 +78,7 @@ function playFilm(id,at=0){
  if(!Object.hasOwn(reels,id))return;
  const r=reels[id];at=Math.max(0,Math.min(Number(at)||0,r.seconds-.18));
  haltFrames();pauseMix();clean();
- active=id;$('#now').textContent=r.name;
+ active=id;$('#now').textContent=r.name;syncTitle(at);
  movie.setAttribute('aria-label',r.name);view('stage');
  address(id+(at?'@'+at:''));wake();
  const delay=setTimeout(()=>{if(current==='stage'&&active===id&&movie.readyState<3&&statusBox.hidden)inform('Loading '+r.name+'…')},1200);
@@ -91,6 +92,19 @@ function playFilm(id,at=0){
  const leave=mountReel(movie,r,at,failed,showWait,ready);
  detach=()=>{clearTimeout(delay);leave()};
 }
+function syncTitle(t){
+ const opening=active==='screen'&&t<40;
+ $('#now').hidden=opening;
+ $('#skip').hidden=!opening;
+}
+movie.addEventListener('timeupdate',()=>syncTitle(movie.currentTime));
+$('#skip').onclick=()=>{
+ if(active==='screen'){
+   if(movie.readyState)movie.currentTime=40.084;
+   else playFilm('screen',40);
+   movie.focus();wake();
+ }
+};
 function leaveFull(){
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  else if(movie.webkitDisplayingFullscreen)movie.webkitExitFullscreen();
@@ -113,8 +127,8 @@ movie.addEventListener('ended',()=>{
  if(!active||current!=='stage')return;
  leaveFull();const id=active,r=reels[id];
  $('#end-title').textContent=r.name;
- $('#entry').hidden=id!=='reply';
- $('#coda').hidden=id!=='reply';
+ $('#entry').hidden=id!=='reply'&&id!=='screen';
+ $('#coda').hidden=id!=='reply'&&id!=='screen';
  $('#next-label').textContent=r.end;
  $('#next-film').onclick=()=>playFilm(r.next);
  $('#again').onclick=()=>playFilm(id);
@@ -141,7 +155,7 @@ document.addEventListener('keydown',e=>{
  if(k==='escape'){if(!document.fullscreenElement){e.preventDefault();closePanel()}return}
  if(k==='c'){e.preventDefault();if(current==='contents')closePanel();else panel('contents');return}
  if(e.target.matches('input,button,a,summary')&&(k===' '||k==='enter'||k.includes('arrow')))return;
- if(current==='title'&&[' ','enter'].includes(k)){e.preventDefault();playFilm('reply');return}
+ if(current==='title'&&[' ','enter'].includes(k)){e.preventDefault();playFilm('screen');return}
  if(current!=='stage')return;
  if(k==='f'){e.preventDefault();full();return}
  if(k===' '){
