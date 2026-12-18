@@ -2,9 +2,13 @@
 
 [A screening after Luigi Serafini’s *Codex Seraphinianus*](https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/codex-seraphinianus/)  ·  [The Cyberiad](../cyberiad/)  ·  [Lab 7](../)
 
-Serafini drew a city on a rainbow in the architecture chapter of his imaginary encyclopedia. *Reply* gives the city a post office. A bird steals one thread and a street starts to come apart.
+Why does that look like the bird’s name? Serafini invented a script with no words to translate. A few marks under a drawing are enough to suggest that someone has named and studied the creature.
 
-**Begin** plays the 3 minute 14 second film in stereo. **Contents** opens the making-of film *The Third Letter*, two studies, three source drawings with scene links, and the cutting room. Compare two revisions frame by frame or isolate the five parts of the score.
+[Move the caption](https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/codex-seraphinianus/#worldtext) from a bird to a spool of thread and then under both. The inscription stays the same. In [Watson Hartsoe’s World Text research](https://hartswf0.github.io/in-other-worlds/worldtext.html#carry-across), a reader’s guess can become a rule that changes what happens next. Serafini drew a city on a rainbow. In *Reply*, a bird needs the blue for her nest.
+
+[The Bird’s Name](https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/codex-seraphinianus/#preface) is a 24-second animated introduction for screenings. Its drawings use the film’s own bird, spool and handwriting. [Serafini’s interview](https://www.wired.com/2013/10/codex-seraphinianus-interview/) gives his own account of the script.
+
+**Begin** plays the 3 minute 14 second film in stereo. **Contents** includes the prologue, the making-of film *The Third Letter*, two studies, three source drawings with scene links, and the cutting room. Compare two revisions frame by frame or isolate the five parts of the score.
 
 - The city appears in Chapter XI, p. 327 in the 2007 RCS Libri edition. The other drawings appear on pp. 166–167 and 261. The English descriptions are ours. See [the source notes](https://hartswf0.github.io/2700-fa26/LAB%207%20-%20CLASSES/codex-seraphinianus/#credits) for the edition, study and photographic references.
 - Concept and direction by Watson Hartsoe. Animation, edit and score by OpenAI Codex. Four backgrounds generated with OpenAI. PAELEO Studio and Bolas Crash Lab.

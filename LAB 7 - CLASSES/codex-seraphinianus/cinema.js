@@ -1,6 +1,7 @@
 'use strict';
 const direct=document.body.dataset.format==='mp4';
 const reels={
+ preface:{name:"The Bird’s Name",seconds:24,file:"preface.mp4",next:"reply",end:"Play Reply · 3:14"},
  reply:{name:'Reply',seconds:194,dir:direct?null:'film',avc:'64001f',file:'reply.mp4',next:'making',end:'The making of Reply · 1:48'},
  making:{name:'The Third Letter',seconds:108,dir:direct?null:'making',avc:'640020',file:'letter.mp4',next:'crossing',end:'Crossing · 0:18'},
  crossing:{name:'Crossing',seconds:18,file:'crossing.mp4',next:'knot',end:'Knot + Span · 0:10'},
@@ -30,9 +31,36 @@ function view(id){
 function clean(){
  clearTimeout(fade);if(detach)detach();detach=null;active=null;inform('');
 }
+// The same lettering, placed three ways. Only its position changes.
+const descriptions=[
+ 'Under the bird, the marks might name a species.',
+ 'Under the spool, the very same marks might tell you the weight of the thread.',
+ 'Under both, they could describe a habit. This bird lines her nest with blue thread.'
+];
+const relocate=$('#relocate'),reading=$('#interpretation');
+let worldFrom='title',worldScroll=0,worldFocus=null;
+function positionCaption(i){
+ relocate.dataset.position=String(i);
+ reading.textContent=descriptions[i];
+}
+relocate.onclick=()=>positionCaption((Number(relocate.dataset.position)+1)%3);
+function leaveWorld(){
+ panel(worldFrom);
+ document.getElementById(worldFrom).scrollTop=worldScroll;
+ if(worldFocus?.isConnected)worldFocus.focus({preventScroll:true});
+}
+$('#worldback').onclick=leaveWorld;
 function panel(id){
  if(id===current)return;
  haltFrames();pauseMix();
+ if(id==='worldtext'){
+   worldFrom=['contents','credits','title','end'].includes(current)?current:'title';
+   worldScroll=document.getElementById(worldFrom).scrollTop;
+   worldFocus=document.activeElement.closest('[data-panel="worldtext"]');
+   $('#worldback').textContent={contents:'Contents',title:'Titles',credits:'Credits',end:'Back'}[worldFrom];
+   if(current==='title'||current==='end')prior=current;
+   positionCaption(0);
+ }
  if(id==='contents'){
    if(current==='stage'){playingBefore=!movie.paused;movie.pause();prior='stage'}
    if(current==='title'||current==='end')prior=current;
@@ -76,7 +104,7 @@ function full(){
 function route(){
  const [id,when]=location.hash.slice(1).split('@');
  if(Object.hasOwn(reels,id)){playFilm(id,+when||0);return}
- if(['contents','book','credits','workshop','sound','title'].includes(id)){
+ if(['contents','book','credits','workshop','sound','title','worldtext'].includes(id)){
    if(current==='stage'&&id!=='contents'){playingBefore=!movie.paused;movie.pause();prior='stage'}
    panel(id);
  }else if(current!=='title')panel('title');
@@ -86,6 +114,7 @@ movie.addEventListener('ended',()=>{
  leaveFull();const id=active,r=reels[id];
  $('#end-title').textContent=r.name;
  $('#entry').hidden=id!=='reply';
+ $('#coda').hidden=id!=='reply';
  $('#next-label').textContent=r.end;
  $('#next-film').onclick=()=>playFilm(r.next);
  $('#again').onclick=()=>playFilm(id);
@@ -95,8 +124,12 @@ movie.addEventListener('playing',()=>{if(current!=='stage')movie.pause();else wa
 for(const typ of ['pointermove','pointerdown','focusin','keydown'])$('#stage').addEventListener(typ,wake);
 for(const typ of ['pause','seeking','play'])movie.addEventListener(typ,wake);
 all('[data-film]').forEach(b=>b.onclick=()=>playFilm(b.dataset.film,b.dataset.at));
-all('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));
+all('[data-panel]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.press)shot=b.dataset.press;
+ panel(b.dataset.panel);
+});
 function closePanel(){
+ if(current==='worldtext'){leaveWorld();return}
  if(current==='contents')panel(prior==='stage'&&!active?'title':prior);
  else if(current==='end'||current==='stage')panel('title');
  else if(current!=='title')panel('contents');
